@@ -6,9 +6,12 @@ import {
   HttpErrorLike,
   RegistryAuthenticationError,
 } from "../../../src/io/common-errors";
+import { DomainName } from "../../../src/domain/domain-name";
+import type { Registry } from "../../../src/domain/registry";
 import {
   getAllRegistryPackumentsUsing,
   getAuthTokenUsing,
+  getRegistryPackumentUsing,
   searchRegistryUsing,
 } from "../../../src/io/registry";
 import { someRegistry, someRegistryUrl } from "../../common/data-registry";
@@ -149,6 +152,24 @@ describe("registry io", () => {
       await expect(
         getAuthToken(someRegistryUrl, "some-user", "some-password")
       ).rejects.toBeInstanceOf(RegistryAuthenticationError);
+    });
+  });
+
+  describe("fetch packument", () => {
+    it("should use registry auth", async () => {
+      const registry: Registry = {
+        ...someRegistry,
+        auth: { token: "Some token" },
+      };
+      jest.mocked(npmFetch.json).mockResolvedValue({ name: "some.package" });
+      const getRegistryPackument = getRegistryPackumentUsing(noopLogger);
+
+      await getRegistryPackument(registry, DomainName.parse("some.package"));
+
+      expect(npmFetch.json).toHaveBeenCalledWith(
+        `${registry.url}/some.package`,
+        expect.objectContaining({ forceAuth: registry.auth })
+      );
     });
   });
 });
