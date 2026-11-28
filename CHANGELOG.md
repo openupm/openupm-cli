@@ -1,3 +1,10 @@
+## [5.0.6](https://github.com/openupm/openupm-cli/compare/5.0.5...5.0.6) (2026-11-28)
+
+
+### Bug Fixes
+
+* keep unknown .upmconfig.toml content when saving auth ([#441](https://github.com/openupm/openupm-cli/issues/441)) ([8323b6e](https://github.com/openupm/openupm-cli/commit/8323b6e8722e88d167e236ba2adef15256115c69))
+
 ## [5.0.5](https://github.com/openupm/openupm-cli/compare/5.0.4...5.0.5) (2026-11-28)
 
 
