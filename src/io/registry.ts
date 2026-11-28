@@ -3,7 +3,7 @@ import { loginCouch } from "npm-profile";
 import npmFetch from "npm-registry-fetch";
 import type { AuthToken } from "../domain/auth";
 import { DomainName } from "../domain/domain-name";
-import { assertIsError, assertIsHttpError } from "../domain/error-type-guards";
+import { assertIsError, isHttpError } from "../domain/error-type-guards";
 import { DebugLog } from "../domain/logging";
 import type { SearchedPackument, UnityPackument } from "../domain/packument";
 import { makeNpmFetchOptions, Registry } from "../domain/registry";
@@ -134,8 +134,8 @@ export function getRegistryPackumentUsing(
       // TODO: Validate object
       return json as UnityPackument;
     } catch (error) {
-      assertIsHttpError(error);
-      if (error.statusCode === 404) return null;
+      assertIsError(error);
+      if (isHttpError(error) && error.statusCode === 404) return null;
       await debugLog("Fetching a packument failed.", error);
       throw makeRegistryInteractionError(error, registry.url);
     }

@@ -12,6 +12,26 @@ export class RegistryAuthenticationError extends CustomError {
 }
 
 /**
+ * Error for when a registry could not be reached at all, for example because
+ * of a DNS, connection, TLS or proxy failure.
+ */
+export class RegistryUnreachableError extends CustomError {
+  constructor(
+    /**
+     * The url of the registry that could not be reached.
+     */
+    public readonly registryUrl: RegistryUrl,
+    /**
+     * The underlying failure as reported by the network stack.
+     */
+    public readonly reason: string,
+    options?: ErrorOptions
+  ) {
+    super(undefined, options);
+  }
+}
+
+/**
  * Type for {@link Error}s with a HTTP status code property.
  */
 export interface HttpErrorLike extends Error {
@@ -27,7 +47,7 @@ export interface HttpErrorLike extends Error {
  *
  * The logic goes like this.
  *
- * - Non-http {@link Error}s -> get returned as is.
+ * - Non-http {@link Error}s -> get converted to a {@link RegistryUnreachableError}.
  * - Non-auth {@link HttpErrorLike}s -> get returned as is.
  * - Auth {@link HttpErrorLike}s -> get converted to a {@link RegistryAuthenticationError}.
  * @param error The error that occurred.
@@ -38,6 +58,10 @@ export function makeRegistryInteractionError(
   error: Error,
   registryUrl: RegistryUrl
 ): Error | HttpErrorLike | RegistryAuthenticationError {
-  if (!isHttpError(error) || error.statusCode !== 401) return error;
+  if (!isHttpError(error))
+    return new RegistryUnreachableError(registryUrl, error.message, {
+      cause: error,
+    });
+  if (error.statusCode !== 401) return error;
   return new RegistryAuthenticationError(registryUrl);
 }

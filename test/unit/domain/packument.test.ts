@@ -114,6 +114,23 @@ describe("packument", () => {
       expect(packumentVersion.version).toEqual("1.1.0-pre");
     });
 
+    it("should fall back to the highest version if the latest tag is stale", () => {
+      const built = buildPackument(somePackage, (packument) =>
+        packument.addVersion(someLowVersion).addVersion(someHighVersion)
+      );
+      const packument = {
+        ...built,
+        "dist-tags": { latest: SemanticVersion.parse("9.9.9") },
+      };
+
+      const packumentVersion = tryResolvePackumentVersion(
+        packument,
+        "latest"
+      ).unwrap();
+
+      expect(packumentVersion.version).toEqual(someHighVersion);
+    });
+
     it("should find specific version", () => {
       const result = tryResolvePackumentVersion(somePackument, someLowVersion);
 

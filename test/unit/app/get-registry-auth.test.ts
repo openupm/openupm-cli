@@ -69,6 +69,18 @@ describe("get registry auth from upm config", () => {
         token: someToken,
       });
     });
+
+    it("should get token auth from an npm style _authToken entry", () => {
+      const auth = importNpmAuth({
+        _authToken: someToken,
+        alwaysAuth: true,
+      });
+
+      expect(auth).toEqual({
+        token: someToken,
+        alwaysAuth: true,
+      });
+    });
   });
 
   describe("get entry", () => {

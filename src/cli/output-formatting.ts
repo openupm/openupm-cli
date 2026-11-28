@@ -1,7 +1,8 @@
-import assert from "assert";
 import chalk from "chalk";
 import Table from "cli-table";
 import {
+  NoVersionsError,
+  tryGetDisplayVersion,
   tryGetLatestVersion,
   UnityPackument,
   VersionedPackument,
@@ -32,14 +33,15 @@ export function formatAsTable(
     packument: TableablePackument
   ): [string, string, string] {
     const name = packument.name;
-    const version = tryGetLatestVersion(packument);
+    // Search results carry the latest version in `dist-tags`. Degrade to an
+    // empty cell instead of crashing on registries that omit it.
+    const version = tryGetLatestVersion(packument) ?? "";
     let date = "";
     if (packument.time && packument.time.modified)
       date = packument.time.modified.split("T")[0]!;
     if (packument.date) {
       date = packument.date.toISOString().slice(0, 10);
     }
-    assert(version !== null);
     return [name, version, date];
   }
 
@@ -56,6 +58,7 @@ export function formatAsTable(
  * @param packument The packument to format.
  * @param eol The string to use to delimit lines, for example {@link import("os").EOL}.
  * @returns The formatted string.
+ * @throws {NoVersionsError} If the packument has no published versions.
  */
 export function formatPackumentInfo(
   packument: UnityPackument,
@@ -64,8 +67,8 @@ export function formatPackumentInfo(
   let output = "";
 
   const versionCount = recordKeys(packument.versions).length;
-  const ver = tryGetLatestVersion(packument);
-  assert(ver !== null);
+  const ver = tryGetDisplayVersion(packument);
+  if (ver === null) throw new NoVersionsError(packument.name);
   const verInfo = packument.versions[ver]!;
   const license = verInfo.license || "proprietary or unlicensed";
   const displayName = verInfo.displayName;
@@ -76,13 +79,13 @@ export function formatPackumentInfo(
   const dependencies = verInfo.dependencies;
   const latest = packument["dist-tags"]?.latest;
   let time = packument.time?.modified;
-  if (
-    !time &&
-    latest &&
-    packument.time !== undefined &&
-    latest in packument.time
-  )
-    time = packument.time[latest];
+  if (!time && packument.time !== undefined) {
+    // Prefer the tag, but fall back to the version we actually display when
+    // the tag is missing or stale.
+    if (latest !== undefined && latest in packument.time)
+      time = packument.time[latest];
+    else if (ver in packument.time) time = packument.time[ver];
+  }
 
   output += eol;
   output += `${chalk.greenBright(packument.name)}@${chalk.greenBright(
@@ -121,7 +124,7 @@ export function formatPackumentInfo(
   }
 
   output += eol;
-  output += `latest: ${chalk.greenBright(latest)}${eol}`;
+  output += `latest: ${chalk.greenBright(ver)}${eol}`;
 
   output += eol;
   output += `published at ${chalk.yellow(time)}${eol}`;

@@ -68,11 +68,14 @@ describe("upm config", () => {
       email?: string;
       alwaysAuth?: boolean;
       token?: string;
+      _authToken?: string;
     }): string {
       const lines = [`[npmAuth."${entry.url}"]`];
       if (entry._auth !== undefined) lines.push(`_auth = "${entry._auth}"`);
       if (entry.email !== undefined) lines.push(`email = "${entry.email}"`);
       if (entry.token !== undefined) lines.push(`token = "${entry.token}"`);
+      if (entry._authToken !== undefined)
+        lines.push(`_authToken = "${entry._authToken}"`);
       if (entry.alwaysAuth !== undefined)
         lines.push(`alwaysAuth = ${entry.alwaysAuth}`);
       return lines.join(EOL);
@@ -118,6 +121,42 @@ describe("upm config", () => {
         npmAuth: {
           [someRegistryUrl]: {
             token: someToken,
+            alwaysAuth: true,
+          },
+        },
+      });
+    });
+
+    it("should parse basic auth without an email", () => {
+      const actual = parseUpmConfig(
+        makeUpmConfigEntryToml({
+          url: someRegistryUrl,
+          _auth: "dXNlcjpwYXNz", // user:pass
+        })
+      );
+
+      expect(actual).toEqual({
+        npmAuth: {
+          [someRegistryUrl]: {
+            _auth: "dXNlcjpwYXNz", // user:pass
+          },
+        },
+      });
+    });
+
+    it("should parse an npm style _authToken entry", () => {
+      const actual = parseUpmConfig(
+        makeUpmConfigEntryToml({
+          url: someRegistryUrl,
+          _authToken: someToken,
+          alwaysAuth: true,
+        })
+      );
+
+      expect(actual).toEqual({
+        npmAuth: {
+          [someRegistryUrl]: {
+            _authToken: someToken,
             alwaysAuth: true,
           },
         },
