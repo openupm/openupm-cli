@@ -1,3 +1,14 @@
+# [5.0.0](https://github.com/openupm/openupm-cli/compare/4.5.3...5.0.0) (2026-11-28)
+
+
+* feat!: drop Node.js 18 and update dependencies ([#430](https://github.com/openupm/openupm-cli/issues/430)) ([aee1b04](https://github.com/openupm/openupm-cli/commit/aee1b041349681c1db412ad25016dbb266bb1654))
+
+
+### BREAKING CHANGES
+
+* Node.js 18 is no longer supported. The minimum is now
+Node.js 20.17 or 22.9.
+
 ## [4.5.3](https://github.com/openupm/openupm-cli/compare/4.5.2...4.5.3) (2026-11-02)
 
 
