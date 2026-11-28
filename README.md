@@ -164,6 +164,9 @@ We also have a few guide pages on specific topics if you need help:
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/StigOlavsen"><img src="https://avatars.githubusercontent.com/u/7004085?v=4?s=100" width="100px;" alt="Stig Olavsen"/><br /><sub><b>Stig Olavsen</b></sub></a><br /><a href="https://github.com/openupm/openupm-cli/commits?author=StigOlavsen" title="Code">💻</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://inkedkettle.games"><img src="https://avatars.githubusercontent.com/u/6708914?v=4?s=100" width="100px;" alt="Ilia Petrov-Komotskii"/><br /><sub><b>Ilia Petrov-Komotskii</b></sub></a><br /><a href="https://github.com/openupm/openupm-cli/commits?author=ManeFunction" title="Code">💻</a></td>
     </tr>
+    <tr>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/armadavalor"><img src="https://avatars.githubusercontent.com/u/62026865?v=4?s=100" width="100px;" alt="Tarık Köşker"/><br /><sub><b>Tarık Köşker</b></sub></a><br /><a href="https://github.com/openupm/openupm-cli/commits?author=armadavalor" title="Code">💻</a></td>
+    </tr>
   </tbody>
 </table>
 
