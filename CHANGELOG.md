@@ -1,3 +1,10 @@
+## [5.0.1](https://github.com/openupm/openupm-cli/compare/5.0.0...5.0.1) (2026-11-28)
+
+
+### Bug Fixes
+
+* restore blocking output guard and harden release checks ([#434](https://github.com/openupm/openupm-cli/issues/434)) ([c93a1ea](https://github.com/openupm/openupm-cli/commit/c93a1eaf2dd13ffb73c84ae30d99e53429e89a9d))
+
 # [5.0.0](https://github.com/openupm/openupm-cli/compare/4.5.3...5.0.0) (2026-11-28)
 
 
