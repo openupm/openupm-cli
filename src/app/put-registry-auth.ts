@@ -12,7 +12,11 @@ function mergeEntries(
   oldEntry: UpmConfigEntry | null,
   newEntry: AuthOptions
 ): UpmConfigEntry {
-  const alwaysAuth = newEntry.alwaysAuth ?? oldEntry?.alwaysAuth;
+  // `alwaysAuth` defaults to false in the CLI, so false means "not requested".
+  // Only turn it on, or keep what the existing entry had; otherwise a login
+  // would add `alwaysAuth = false` to files that never had the key.
+  const alwaysAuth =
+    newEntry.alwaysAuth === true ? true : oldEntry?.alwaysAuth;
 
   if ("token" in newEntry) {
     return removeExplicitUndefined({
@@ -46,14 +50,17 @@ export function putRegistryAuthIntoUpmConfig(
   const oldEntries = currentContent?.npmAuth ?? {};
   // Search the entry both with and without trailing slash
   const oldEntry = oldEntries[registry] ?? oldEntries[registry + "/"] ?? null;
-  const newContent: UpmConfig = removeExplicitUndefined({
-    npmAuth: {
+  const newContent: UpmConfig = {
+    // Keep everything else in the file, including keys this CLI does not know
+    // about. Rebuilding the object with only `npmAuth` silently deleted them.
+    ...(currentContent ?? {}),
+    npmAuth: removeExplicitUndefined({
       ...oldEntries,
       // Remove entry with trailing slash
       [registry + "/"]: undefined,
       [registry]: mergeEntries(oldEntry, auth),
-    },
-  });
+    }),
+  };
   return newContent;
 }
 

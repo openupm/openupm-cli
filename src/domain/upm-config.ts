@@ -63,7 +63,7 @@ const tokenAuthSchema = authBaseSchema
 
 const upmAuthSchema = basicAuthSchema.or(tokenAuthSchema);
 
-const upmConfigContentSchema = z.object({
+const upmConfigContentSchema = z.looseObject({
   npmAuth: z.optional(z.record(z.string(), upmAuthSchema)),
 });
 
@@ -118,12 +118,24 @@ export function getUserUpmConfigPathFor(
 
 /**
  * Parses the content of a `.upmconfig.toml` file.
+ *
+ * Unknown top-level keys are preserved: Unity may add other settings, and
+ * rewriting the file after a login must not silently drop them.
  * @param fileContent The file content.
  * @returns The parsed content.
  */
 export function parseUpmConfig(fileContent: string): UpmConfig {
-  const tomlContent = TOML.parse(fileContent);
-  return removeExplicitUndefined(upmConfigContentSchema.parse(tomlContent));
+  const parsed = upmConfigContentSchema.parse(TOML.parse(fileContent));
+  const { npmAuth, ...rest } = parsed;
+  // Only clean the entries we understand. Running the helper over the whole
+  // document turns unknown arrays into `{ "0": ... }` tables and dates into
+  // empty tables.
+  return {
+    ...rest,
+    ...(npmAuth !== undefined
+      ? { npmAuth: removeExplicitUndefined(npmAuth) }
+      : {}),
+  };
 }
 
 /**
@@ -132,5 +144,7 @@ export function parseUpmConfig(fileContent: string): UpmConfig {
  * @returns The serialized string.
  */
 export function serializeUpmConfig(config: UpmConfig): string {
-  return TOML.stringify(config);
+  // Unknown top-level values come straight from the TOML parser, so they are
+  // already serializable; the schema only widens their type to `unknown`.
+  return TOML.stringify(config as unknown as TOML.JsonMap);
 }

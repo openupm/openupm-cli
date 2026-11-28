@@ -4,6 +4,7 @@ import {
   getUserUpmConfigPathFor,
   NoSystemUserProfilePath,
   parseUpmConfig,
+  serializeUpmConfig,
 } from "../../../src/domain/upm-config";
 import { someRegistryUrl } from "../../common/data-registry";
 
@@ -161,6 +162,44 @@ describe("upm config", () => {
           },
         },
       });
+    });
+
+    it("should preserve unknown top level keys", () => {
+      const actual = parseUpmConfig(
+        [
+          'customTopLevel = "keep me"',
+          "[someTool]",
+          "enabled = true",
+          "",
+          makeUpmConfigEntryToml({
+            url: someRegistryUrl,
+            token: someToken,
+          }),
+          "",
+        ].join(EOL)
+      );
+
+      expect(actual).toEqual({
+        customTopLevel: "keep me",
+        someTool: { enabled: true },
+        npmAuth: {
+          [someRegistryUrl]: { token: someToken },
+        },
+      });
+    });
+
+    it("should not reshape unknown arrays or dates", () => {
+      const source = [
+        'extra = ["a", "b"]',
+        "created = 2024-01-02T03:04:05Z",
+        "",
+      ].join(EOL);
+
+      const parsed = parseUpmConfig(source);
+      const reparsed = parseUpmConfig(serializeUpmConfig(parsed));
+
+      expect(parsed).toMatchObject({ extra: ["a", "b"] });
+      expect(reparsed).toEqual(parsed);
     });
   });
 });
