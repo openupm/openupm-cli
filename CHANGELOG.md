@@ -1,3 +1,10 @@
+## [5.0.5](https://github.com/openupm/openupm-cli/compare/5.0.4...5.0.5) (2026-11-28)
+
+
+### Bug Fixes
+
+* write files atomically and keep credentials owner-only ([#440](https://github.com/openupm/openupm-cli/issues/440)) ([2e65750](https://github.com/openupm/openupm-cli/commit/2e6575091388dad02a4570718b9af78520bd7ada))
+
 ## [5.0.4](https://github.com/openupm/openupm-cli/compare/5.0.3...5.0.4) (2026-11-28)
 
 

@@ -1,6 +1,6 @@
 {
   "name": "openupm-cli",
-  "version": "5.0.4",
+  "version": "5.0.5",
   "preferGlobal": true,
   "description": "openupm command line interface",
   "engines": {
