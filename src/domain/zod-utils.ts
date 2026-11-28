@@ -10,7 +10,7 @@ import { AssertionError } from "assert";
 export function isZod<TZod extends ZodType>(
   value: unknown,
   schema: TZod
-): value is TZod["_output"] {
+): value is z.output<TZod> {
   return schema.safeParse(value).success;
 }
 
@@ -24,7 +24,7 @@ export function isZod<TZod extends ZodType>(
 export function assertZod<TZod extends ZodType>(
   value: unknown,
   schema: TZod
-): asserts value is TZod["_output"] {
+): asserts value is z.output<TZod> {
   const result = schema.safeParse(value);
   if (!result.success)
     throw new AssertionError({
