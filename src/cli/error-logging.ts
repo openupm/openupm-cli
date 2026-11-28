@@ -31,8 +31,11 @@ import {
   OSNotSupportedError,
   VersionNotSupportedOnOsError,
 } from "../domain/special-paths";
-import { NoSystemUserProfilePath } from "../domain/upm-config";
-import { RegistryAuthenticationError } from "../io/common-errors";
+import { NoSystemUserProfilePath, UpmConfigMalformedError } from "../domain/upm-config";
+import {
+  RegistryAuthenticationError,
+  RegistryUnreachableError,
+} from "../io/common-errors";
 import type { Logger } from "./logger";
 import { ResultCodes } from "./result-codes";
 
@@ -83,6 +86,10 @@ function makeErrorMessageFor(error: unknown): string | null {
     return "Your projects Unity editor version is not installed.";
   if (error instanceof RegistryAuthenticationError)
     return `The registry at "${error.registryUrl}" refused your request because you are not authenticated.`;
+  if (error instanceof RegistryUnreachableError)
+    return `The registry at "${error.registryUrl}" could not be reached: ${error.reason}`;
+  if (error instanceof UpmConfigMalformedError)
+    return `The Unity config at "${error.configPath}" could not be parsed: ${error.details}`;
   if (error instanceof VersionNotSupportedOnOsError)
     return "Your projects Unity editor version is not supported on your OS.";
   if (error instanceof OSNotSupportedError)
@@ -123,6 +130,10 @@ function tryMakeFixSuggestionFor(error: unknown): string | null {
     )} installed.`;
   if (error instanceof RegistryAuthenticationError)
     return `Use "openupm login" to authenticate with the registry.`;
+  if (error instanceof RegistryUnreachableError)
+    return "Check your network connection and the registry URL.";
+  if (error instanceof UpmConfigMalformedError)
+    return "Fix the reported issue in the file, or delete the file and run \"openupm login\" again.";
   if (
     error instanceof ManifestMissingError ||
     error instanceof ProjectVersionMissingError

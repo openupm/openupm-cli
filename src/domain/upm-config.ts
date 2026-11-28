@@ -15,23 +15,51 @@ export const upmConfigFileName = ".upmconfig.toml";
 
 export class NoSystemUserProfilePath extends CustomError {}
 
+/**
+ * Error for when a `.upmconfig.toml` file exists but could not be parsed.
+ */
+export class UpmConfigMalformedError extends CustomError {
+  constructor(
+    /**
+     * The path of the config file that failed to parse.
+     */
+    public readonly configPath: string,
+    /**
+     * A short description of the first problem encountered.
+     */
+    public readonly details: string
+  ) {
+    super();
+  }
+}
+
 const authBaseSchema = z.object({
   alwaysAuth: z.optional(z.boolean()),
 });
 
 const basicAuthSchema = authBaseSchema.and(
   z.object({
-    email: z.string().email(),
+    // Unity treats the email as optional. Requiring it here made the whole
+    // config unreadable for entries that only carry `_auth`.
+    email: z.optional(z.string().email()),
     _auth: Base64,
   })
 );
 
-const tokenAuthSchema = authBaseSchema.and(
-  z.object({
-    email: z.optional(z.string().email()),
-    token: z.string(),
-  })
-);
+const tokenAuthSchema = authBaseSchema
+  .and(
+    z.object({
+      email: z.optional(z.string().email()),
+      token: z.optional(z.string()),
+      // npm writes registry tokens as `_authToken`, and people copy that
+      // shape into `.upmconfig.toml`. Accept it instead of failing the whole
+      // config.
+      _authToken: z.optional(z.string()),
+    })
+  )
+  .refine((it) => it.token !== undefined || it._authToken !== undefined, {
+    message: "Expected either `token` or `_authToken`.",
+  });
 
 const upmAuthSchema = basicAuthSchema.or(tokenAuthSchema);
 

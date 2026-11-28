@@ -2,20 +2,23 @@ import {
   makeRegistryInteractionError,
   HttpErrorLike,
   RegistryAuthenticationError,
+  RegistryUnreachableError,
 } from "../../../src/io/common-errors";
 import { someRegistryUrl } from "../../common/data-registry";
 
 describe("common error utilities", () => {
   describe("make registry interaction errors", () => {
-    it("should be original error if not a http error", () => {
-      const error = new Error("Not http");
+    it("should be unreachable error if not a http error", () => {
+      const error = new Error("connect ECONNREFUSED 127.0.0.1:1");
 
-      const actual = makeRegistryInteractionError(
-        error,
+      const actual = makeRegistryInteractionError(error, someRegistryUrl);
+
+      expect(actual).toBeInstanceOf(RegistryUnreachableError);
+      expect((actual as RegistryUnreachableError).registryUrl).toEqual(
         someRegistryUrl
       );
-
-      expect(actual).toEqual(error);
+      expect((actual as RegistryUnreachableError).reason).toEqual(error.message);
+      expect((actual as RegistryUnreachableError).cause).toBe(error);
     });
 
     it("should be original error if not a 401 error", () => {

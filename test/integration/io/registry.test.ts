@@ -5,6 +5,7 @@ import { noopLogger } from "../../../src/domain/logging";
 import {
   HttpErrorLike,
   RegistryAuthenticationError,
+  RegistryUnreachableError,
 } from "../../../src/io/common-errors";
 import { DomainName } from "../../../src/domain/domain-name";
 import type { Registry } from "../../../src/domain/registry";
@@ -170,6 +171,33 @@ describe("registry io", () => {
         `${registry.url}/some.package`,
         expect.objectContaining({ forceAuth: registry.auth })
       );
+    });
+
+    it("should report an unreachable registry instead of masking the error", async () => {
+      const networkError = new Error("connect ECONNREFUSED 127.0.0.1:1");
+      jest.mocked(npmFetch.json).mockRejectedValue(networkError);
+      const getRegistryPackument = getRegistryPackumentUsing(noopLogger);
+
+      await expect(
+        getRegistryPackument(someRegistry, DomainName.parse("some.package"))
+      ).rejects.toBeInstanceOf(RegistryUnreachableError);
+    });
+
+    it("should return null on 404 responses", async () => {
+      const notFound: HttpErrorLike = {
+        message: "Not found",
+        name: "HttpErrorNotFound",
+        statusCode: 404,
+      };
+      jest.mocked(npmFetch.json).mockRejectedValue(notFound);
+      const getRegistryPackument = getRegistryPackumentUsing(noopLogger);
+
+      const actual = await getRegistryPackument(
+        someRegistry,
+        DomainName.parse("some.package")
+      );
+
+      expect(actual).toBeNull();
     });
   });
 });

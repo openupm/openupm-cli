@@ -105,6 +105,25 @@ export function tryGetLatestVersion(
 }
 
 /**
+ * Determines the version to display for a packument. Prefers the `latest` tag
+ * and falls back to the highest published version when the tag is missing or
+ * points at a version that is not published.
+ * @param packument The packument.
+ * @returns The version or null if the packument has no versions.
+ */
+export function tryGetDisplayVersion(
+  packument: UnityPackument
+): SemanticVersion | null {
+  const latest = tryGetLatestVersion(packument);
+  if (latest !== null && tryGetPackumentVersion(packument, latest) !== null)
+    return latest;
+
+  const versions = recordKeys(packument.versions);
+  if (versions.length === 0) return null;
+  return versions.slice().sort(compareVersions).at(-1)!;
+}
+
+/**
  * Attempts to get a specific version from a packument.
  * @param packument The packument.
  * @param version The version to search.
@@ -223,9 +242,17 @@ export function tryResolvePackumentVersion(
 
   // Find the latest version
   if (requestedVersion === "latest") {
-    let latestVersion = tryGetLatestVersion(packument);
-    if (latestVersion === null) latestVersion = sortedVersions.at(-1)!;
-    return Ok(tryGetPackumentVersion(packument, latestVersion)!);
+    const latestVersion = tryGetLatestVersion(packument);
+    // A registry can report a `latest` tag (or legacy `version`) that is not
+    // among the published versions, for example after an unpublish. Fall back
+    // to the highest published version instead of failing on a missing entry.
+    const resolved =
+      latestVersion !== null
+        ? tryGetPackumentVersion(packument, latestVersion)
+        : null;
+    return Ok(
+      resolved ?? tryGetPackumentVersion(packument, sortedVersions.at(-1)!)!
+    );
   }
 
   if (requestedVersion === "stable") {

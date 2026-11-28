@@ -47,7 +47,7 @@ export function importNpmAuth(entry: UpmConfigEntry): AuthOptions {
   }
 
   return removeExplicitUndefined({
-    token: entry.token,
+    token: entry.token ?? entry._authToken,
     alwaysAuth: entry.alwaysAuth,
   });
 }
