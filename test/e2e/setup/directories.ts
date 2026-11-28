@@ -1,4 +1,5 @@
 import os from "os";
+import path from "path";
 import fse from "fs-extra";
 
 const homePath = os.homedir();
@@ -9,6 +10,14 @@ const homePath = os.homedir();
 export async function prepareHomeDirectory(): Promise<string> {
   await fse.ensureDir(homePath);
   return homePath;
+}
+
+/**
+ * Creates an empty temporary directory to use as an isolated home directory.
+ * @returns The path of the created directory.
+ */
+export async function prepareTemporaryHomeDirectory(): Promise<string> {
+  return await fse.mkdtemp(path.join(os.tmpdir(), "openupm-cli-e2e-"));
 }
 
 /**

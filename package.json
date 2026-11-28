@@ -10,6 +10,7 @@
     "test:e2e": "jest --testMatch \"**/e2e/**/*.test.ts\" --runInBand",
     "test:integration": "jest --testMatch \"**/integration/**/*.test.ts\" --runInBand",
     "test:unit": "jest --testMatch \"**/unit/**/*.test.ts\"",
+    "lint": "eslint .",
     "clean": "node -e \"require('fs').rmSync('lib', { recursive: true, force: true })\"",
     "build": "npm run clean && tsc -p tsconfig.build.json",
     "build:watch": "tsc -w -p tsconfig.build.json"
