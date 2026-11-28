@@ -86,7 +86,11 @@ describe("fs io", () => {
   describe("write text", () => {
     beforeEach(() => {
       jest.spyOn(fse, "ensureDir").mockResolvedValue(undefined!);
+      jest.spyOn(fs, "realpath").mockRejectedValue(makeNodeError("ENOENT"));
       jest.spyOn(fs, "writeFile").mockResolvedValue(undefined);
+      jest.spyOn(fs, "chmod").mockResolvedValue(undefined);
+      jest.spyOn(fs, "rename").mockResolvedValue(undefined);
+      jest.spyOn(fs, "rm").mockResolvedValue(undefined);
     });
 
     it("should be ok for valid write", async () => {
@@ -95,22 +99,54 @@ describe("fs io", () => {
       ).resolves.toBeUndefined();
     });
 
-    it("should write to correct path", async () => {
-      const expected = "path/to/file.txt";
+    it("should write next to the target and rename it into place", async () => {
       const fsWrite = jest.spyOn(fs, "writeFile");
+      const fsRename = jest.spyOn(fs, "rename");
 
-      await writeTextFile(expected, "content");
+      await writeTextFile("path/to/file.txt", "content");
 
-      expect(fsWrite).toHaveBeenCalledWith(expected, expect.any(String));
+      expect(fsWrite).toHaveBeenCalledWith(
+        expect.stringMatching(/^path\/to\/\.file\.txt\..*\.tmp$/),
+        "content",
+        undefined
+      );
+      expect(fsRename).toHaveBeenCalledWith(
+        expect.stringMatching(/^path\/to\/\.file\.txt\..*\.tmp$/),
+        "path/to/file.txt"
+      );
     });
 
-    it("should write text to file", async () => {
-      const expected = "content";
+    it("should write to the resolved symlink target", async () => {
+      jest.spyOn(fs, "realpath").mockResolvedValue("/real/file.txt");
+      jest.spyOn(fs, "stat").mockResolvedValue({ mode: 0o100640 } as never);
+      const fsRename = jest.spyOn(fs, "rename");
+
+      await writeTextFile("path/to/file.txt", "content");
+
+      expect(fsRename).toHaveBeenCalledWith(
+        expect.stringMatching(/^\/real\/\.file\.txt\..*\.tmp$/),
+        "/real/file.txt"
+      );
+    });
+
+    it("should keep the mode of an existing file", async () => {
+      jest.spyOn(fs, "realpath").mockResolvedValue("path/to/file.txt");
+      jest.spyOn(fs, "stat").mockResolvedValue({ mode: 0o100640 } as never);
+      const fsChmod = jest.spyOn(fs, "chmod");
+
+      await writeTextFile("path/to/file.txt", "content");
+
+      expect(fsChmod).toHaveBeenCalledWith(expect.any(String), 0o640);
+    });
+
+    it("should use an explicit mode for new files", async () => {
       const fsWrite = jest.spyOn(fs, "writeFile");
 
-      await writeTextFile("path/to/file.txt", expected);
+      await writeTextFile("path/to/file.txt", "content", { mode: 0o600 });
 
-      expect(fsWrite).toHaveBeenCalledWith(expect.any(String), expected);
+      expect(fsWrite).toHaveBeenCalledWith(expect.any(String), "content", {
+        mode: 0o600,
+      });
     });
 
     it("should ensure directory exists", async () => {
@@ -130,13 +166,21 @@ describe("fs io", () => {
       ).rejects.toEqual(expected);
     });
 
-    it("should fail if file could not be written", async () => {
+    it("should remove the temporary file and keep the target when writing fails", async () => {
       const expected = makeNodeError("EACCES");
       jest.spyOn(fs, "writeFile").mockRejectedValue(expected as never);
+      const fsRename = jest.spyOn(fs, "rename");
+      const fsRm = jest.spyOn(fs, "rm");
 
       await expect(
         writeTextFile("/path/to/file.txt", "content")
       ).rejects.toEqual(expected);
+
+      expect(fsRename).not.toHaveBeenCalled();
+      expect(fsRm).toHaveBeenCalledWith(
+        expect.stringMatching(/^\/path\/to\/\.file\.txt\..*\.tmp$/),
+        { force: true }
+      );
     });
   });
 });
