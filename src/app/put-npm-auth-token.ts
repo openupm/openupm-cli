@@ -33,14 +33,10 @@ export async function saveNpmAuthTokenUsing(
     );
   }
 
-  async function saveNpmrc(path: string, npmrc: Npmrc): Promise<void> {
-    const content = serializeNpmrc(EOL, npmrc);
-    return await writeTextFile(path, content);
-  }
-
   const configPath = getHomeNpmrcPath(homePath);
   const initial = (await tryLoadNpmrc(configPath)) || emptyNpmrc;
   const updated = setToken(initial, registry, token);
-  await saveNpmrc(configPath, updated);
+  // The file holds an auth token, so keep it readable by the owner only.
+  await writeTextFile(configPath, serializeNpmrc(EOL, updated), { mode: 0o600 });
   return configPath;
 }

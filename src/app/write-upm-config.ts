@@ -13,5 +13,6 @@ export function saveUpmConfigFileUsing(
   config: UpmConfig
 ): Promise<void> {
   const content = serializeUpmConfig(config);
-  return writeFile(filePath, content);
+  // The file holds registry credentials, so keep it readable by the owner only.
+  return writeFile(filePath, content, { mode: 0o600 });
 }
