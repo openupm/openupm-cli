@@ -1,3 +1,10 @@
+## [5.0.3](https://github.com/openupm/openupm-cli/compare/5.0.2...5.0.3) (2026-11-28)
+
+
+### Bug Fixes
+
+* **deps:** update zod to 4.6.6 ([#438](https://github.com/openupm/openupm-cli/issues/438)) ([f9e6ca0](https://github.com/openupm/openupm-cli/commit/f9e6ca05d6841ad2968c9179c8fbc542869dbc3d))
+
 ## [5.0.2](https://github.com/openupm/openupm-cli/compare/5.0.1...5.0.2) (2026-11-28)
 
 
