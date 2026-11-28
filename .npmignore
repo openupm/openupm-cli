@@ -1,6 +1,7 @@
 .eslintignore
 .gitattributes
 .eslintrc.js
+eslint.config.js
 test/
 .vscode/
 src/

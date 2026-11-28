@@ -20,19 +20,32 @@ export type AppOutput = {
 };
 
 /**
+ * Options for running openupm.
+ */
+export type RunOptions = {
+  /**
+   * Environment variables to override for the run.
+   */
+  env?: NodeJS.ProcessEnv;
+};
+
+/**
  * Runs openupm. It assumes that it was previously built to the default location.
  * @param cwd The directory in which to run openupm.
  * @param args Strings containing commands, arguments and options.
+ * @param options Extra options for the run.
  * @returns The runs status-code.
  */
 export async function runOpenupm(
   cwd: string,
-  args: string[]
+  args: string[],
+  options: RunOptions = {}
 ): Promise<AppOutput> {
   const entryPointPath = path.resolve("./lib/index.js");
   const openupmProcess = childProcess.fork(entryPointPath, args, {
     stdio: "pipe",
     cwd,
+    env: { ...process.env, ...options.env },
   });
 
   const stdOut = Array.of<string>();

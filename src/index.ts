@@ -15,12 +15,13 @@ import {
 // Composition root
 
 // Terminal output is asynchronous on Windows, so it could get cut off when we
-// call process.exit right after logging.
+// call process.exit right after logging. Make every stream blocking, including
+// redirected output, like npmlog's set-blocking did.
 for (const stream of [process.stdout, process.stderr]) {
   const handle = (
     stream as { _handle?: { setBlocking?: (blocking: boolean) => void } }
   )._handle;
-  if (stream.isTTY) handle?.setBlocking?.(true);
+  handle?.setBlocking?.(true);
 }
 
 const log = makeStreamLogger();
