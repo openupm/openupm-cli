@@ -1,3 +1,10 @@
+## [5.0.2](https://github.com/openupm/openupm-cli/compare/5.0.1...5.0.2) (2026-11-28)
+
+
+### Bug Fixes
+
+* send registry auth when fetching packuments ([#436](https://github.com/openupm/openupm-cli/issues/436)) ([2497fc3](https://github.com/openupm/openupm-cli/commit/2497fc34fcaa6df5e3889f2614c20226a0cfd857))
+
 ## [5.0.1](https://github.com/openupm/openupm-cli/compare/5.0.0...5.0.1) (2026-11-28)
 
 
