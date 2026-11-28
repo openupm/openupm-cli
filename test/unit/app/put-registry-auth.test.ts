@@ -22,6 +22,42 @@ describe("put registry auth into upm config", () => {
     });
   });
 
+  it("should keep unknown top level keys", () => {
+    const initial: UpmConfig = {
+      customTopLevel: "keep me",
+      someTool: { enabled: true },
+    };
+
+    const actual = putRegistryAuthIntoUpmConfig(initial, someRegistryUrl, {
+      token: someToken,
+    });
+
+    expect(actual).toEqual({
+      customTopLevel: "keep me",
+      someTool: { enabled: true },
+      npmAuth: {
+        [someRegistryUrl]: {
+          token: someToken,
+        },
+      },
+    });
+  });
+
+  it("should not add alwaysAuth when it was not requested", () => {
+    const actual = putRegistryAuthIntoUpmConfig(null, someRegistryUrl, {
+      token: someToken,
+      alwaysAuth: false,
+    });
+
+    expect(actual).toEqual({
+      npmAuth: {
+        [someRegistryUrl]: {
+          token: someToken,
+        },
+      },
+    });
+  });
+
   it("should replace entry of same type", () => {
     const initial: UpmConfig = {
       npmAuth: {
@@ -75,10 +111,12 @@ describe("put registry auth into upm config", () => {
 
   it("should replace entry for url that has trailing slash", () => {
     const initial: UpmConfig = {
-      // This entry has an url with a trailing slash, but it should
-      // still be replaced.
-      [someRegistryUrl + "/"]: {
-        token: someToken,
+      npmAuth: {
+        // This entry has an url with a trailing slash, but it should
+        // still be replaced.
+        [someRegistryUrl + "/"]: {
+          token: someToken,
+        },
       },
     };
 

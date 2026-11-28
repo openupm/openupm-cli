@@ -16,6 +16,20 @@ describe("login", () => {
     const env = { HOME: homeDirectory, USERPROFILE: homeDirectory };
 
     try {
+      // Seed an entry the CLI does not know about, plus an existing auth
+      // entry, to check that a login keeps the rest of the file.
+      await fse.writeFile(
+        path.join(homeDirectory, ".upmconfig.toml"),
+        [
+          'customTopLevel = "keep me"',
+          "",
+          `[npmAuth."${e2eTestRegistryUrl}"]`,
+          'token = "old-token"',
+          'email = "tester@example.com"',
+          "",
+        ].join("\n")
+      );
+
       const output = await runOpenupm(
         homeDirectory,
         [
@@ -51,6 +65,7 @@ describe("login", () => {
       );
       expect(upmConfig).toContain(e2eTestRegistryUrl);
       expect(upmConfig).toContain("token");
+      expect(upmConfig).toContain('customTopLevel = "keep me"');
     } finally {
       await dropDirectory(homeDirectory);
     }
