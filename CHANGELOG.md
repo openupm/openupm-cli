@@ -1,3 +1,10 @@
+## [5.0.4](https://github.com/openupm/openupm-cli/compare/5.0.3...5.0.4) (2026-11-28)
+
+
+### Bug Fixes
+
+* report config and registry failures instead of crashing ([#439](https://github.com/openupm/openupm-cli/issues/439)) ([5f07222](https://github.com/openupm/openupm-cli/commit/5f07222b00b3f089e8dfecf8e10d6f7fc586cb22))
+
 ## [5.0.3](https://github.com/openupm/openupm-cli/compare/5.0.2...5.0.3) (2026-11-28)
 
 
