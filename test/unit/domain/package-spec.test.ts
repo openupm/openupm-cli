@@ -7,6 +7,7 @@ import {
 import { arbDomainName } from "./domain-name.arb";
 import { arbPackageUrl } from "./package-url.arb";
 import { arbSemanticVersion } from "./semantic-version.arb";
+import { describe, expect, it } from "vitest";
 
 describe("package-spec", () => {
   describe("validation", () => {

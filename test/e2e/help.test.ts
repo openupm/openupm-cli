@@ -1,5 +1,6 @@
 import { runOpenupm } from "./run";
 import { prepareHomeDirectory } from "./setup/directories";
+import { describe, expect, it } from "vitest";
 
 describe("help", () => {
   it("should show help when running with no commands", async () => {

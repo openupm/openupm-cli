@@ -4,6 +4,7 @@ import {
   dependenciesOf,
   tryGetTargetEditorVersionFor,
 } from "../../../src/domain/package-manifest";
+import { describe, expect, it } from "vitest";
 
 describe("package manifest", () => {
   describe("get dependency list", () => {

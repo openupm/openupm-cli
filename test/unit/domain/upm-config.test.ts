@@ -7,6 +7,7 @@ import {
   serializeUpmConfig,
 } from "../../../src/domain/upm-config";
 import { someRegistryUrl } from "../../common/data-registry";
+import { describe, expect, it } from "vitest";
 
 describe("upm config", () => {
   describe("get user config path", () => {

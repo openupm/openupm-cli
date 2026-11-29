@@ -2,6 +2,7 @@
 .gitattributes
 .eslintrc.js
 eslint.config.js
+vitest.config.js
 test/
 .vscode/
 src/

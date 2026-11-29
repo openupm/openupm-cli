@@ -13,6 +13,7 @@ import {
 } from "../../../src/domain/dependency-graph";
 import { someRegistryUrl } from "../../common/data-registry";
 import { PackumentNotFoundError } from "../../../src/domain/common-errors";
+import { describe, expect, it } from "vitest";
 
 describe("dependency graph", () => {
   const somePackage = DomainName.parse("com.some.package");

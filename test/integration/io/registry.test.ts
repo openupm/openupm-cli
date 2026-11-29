@@ -16,10 +16,11 @@ import {
   searchRegistryUsing,
 } from "../../../src/io/registry";
 import { someRegistry, someRegistryUrl } from "../../common/data-registry";
+import { describe, expect, it, vi } from "vitest";
 
-jest.mock("npm-registry-fetch");
-jest.mock("libnpmsearch");
-jest.mock("npm-profile");
+vi.mock("npm-registry-fetch");
+vi.mock("libnpmsearch");
+vi.mock("npm-profile");
 
 describe("registry io", () => {
   describe("fetch all packuments", () => {
@@ -35,7 +36,7 @@ describe("registry io", () => {
         name: "FakeError",
         statusCode: 500,
       };
-      jest.mocked(npmFetch.json).mockRejectedValue(expected);
+      vi.mocked(npmFetch.json).mockRejectedValue(expected);
       const { fetchAllRegistryPackuments } = makeDependencies();
 
       await expect(fetchAllRegistryPackuments(someRegistry)).rejects.toEqual(
@@ -49,7 +50,7 @@ describe("registry io", () => {
         name: "FakeError",
         statusCode: 401,
       };
-      jest.mocked(npmFetch.json).mockRejectedValue(expected);
+      vi.mocked(npmFetch.json).mockRejectedValue(expected);
       const { fetchAllRegistryPackuments } = makeDependencies();
 
       await expect(
@@ -58,7 +59,7 @@ describe("registry io", () => {
     });
 
     it("should succeed on ok response", async () => {
-      jest.mocked(npmFetch.json).mockResolvedValue({
+      vi.mocked(npmFetch.json).mockResolvedValue({
         _updated: 123,
       });
       const { fetchAllRegistryPackuments } = makeDependencies();
@@ -81,7 +82,7 @@ describe("registry io", () => {
         name: "FakeError",
         statusCode: 500,
       };
-      jest.mocked(npmSearch).mockRejectedValue(expected);
+      vi.mocked(npmSearch).mockRejectedValue(expected);
       const { npmApiSearch } = makeDependencies();
 
       await expect(npmApiSearch(someRegistry, "wow")).rejects.toEqual(expected);
@@ -93,7 +94,7 @@ describe("registry io", () => {
         name: "FakeError",
         statusCode: 401,
       };
-      jest.mocked(npmSearch).mockRejectedValue(expected);
+      vi.mocked(npmSearch).mockRejectedValue(expected);
       const { npmApiSearch } = makeDependencies();
 
       await expect(npmApiSearch(someRegistry, "wow")).rejects.toBeInstanceOf(
@@ -103,7 +104,7 @@ describe("registry io", () => {
 
     it("should succeed for ok response", async () => {
       const expected = [{ name: "wow" } as search.Result];
-      jest.mocked(npmSearch).mockResolvedValue(expected);
+      vi.mocked(npmSearch).mockResolvedValue(expected);
       const { npmApiSearch } = makeDependencies();
 
       const actual = await npmApiSearch(someRegistry, "wow");
@@ -119,9 +120,10 @@ describe("registry io", () => {
     }
 
     it("should log in to the given registry with username and password", async () => {
-      jest
-        .mocked(loginCouch)
-        .mockResolvedValue({ token: "some-token", username: "some-user" });
+      vi.mocked(loginCouch).mockResolvedValue({
+        token: "some-token",
+        username: "some-user",
+      });
       const { getAuthToken } = makeDependencies();
 
       await getAuthToken(someRegistryUrl, "some-user", "some-password");
@@ -132,9 +134,10 @@ describe("registry io", () => {
     });
 
     it("should return token from login", async () => {
-      jest
-        .mocked(loginCouch)
-        .mockResolvedValue({ token: "some-token", username: "some-user" });
+      vi.mocked(loginCouch).mockResolvedValue({
+        token: "some-token",
+        username: "some-user",
+      });
       const { getAuthToken } = makeDependencies();
 
       const actual = await getAuthToken(
@@ -147,7 +150,7 @@ describe("registry io", () => {
     });
 
     it("should fail if login fails", async () => {
-      jest.mocked(loginCouch).mockRejectedValue(new Error("Unauthorized"));
+      vi.mocked(loginCouch).mockRejectedValue(new Error("Unauthorized"));
       const { getAuthToken } = makeDependencies();
 
       await expect(
@@ -162,7 +165,7 @@ describe("registry io", () => {
         ...someRegistry,
         auth: { token: "Some token" },
       };
-      jest.mocked(npmFetch.json).mockResolvedValue({ name: "some.package" });
+      vi.mocked(npmFetch.json).mockResolvedValue({ name: "some.package" });
       const getRegistryPackument = getRegistryPackumentUsing(noopLogger);
 
       await getRegistryPackument(registry, DomainName.parse("some.package"));
@@ -175,7 +178,7 @@ describe("registry io", () => {
 
     it("should report an unreachable registry instead of masking the error", async () => {
       const networkError = new Error("connect ECONNREFUSED 127.0.0.1:1");
-      jest.mocked(npmFetch.json).mockRejectedValue(networkError);
+      vi.mocked(npmFetch.json).mockRejectedValue(networkError);
       const getRegistryPackument = getRegistryPackumentUsing(noopLogger);
 
       await expect(
@@ -189,7 +192,7 @@ describe("registry io", () => {
         name: "HttpErrorNotFound",
         statusCode: 404,
       };
-      jest.mocked(npmFetch.json).mockRejectedValue(notFound);
+      vi.mocked(npmFetch.json).mockRejectedValue(notFound);
       const getRegistryPackument = getRegistryPackumentUsing(noopLogger);
 
       const actual = await getRegistryPackument(

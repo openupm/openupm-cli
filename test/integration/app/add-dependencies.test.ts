@@ -29,6 +29,7 @@ import { makeMockLogger } from "../../common/log.mock";
 import { MockFs } from "../fs.mock";
 import { mockRegistryPackuments } from "../registry.mock";
 import { mockUnityDocPages } from "../docs.mock";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 describe("add dependencies", () => {
   const someVersion = SemanticVersion.parse("1.0.0");

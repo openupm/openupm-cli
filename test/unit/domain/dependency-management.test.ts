@@ -22,6 +22,7 @@ import {
   arbManifestWithDependencyCount,
   arbNonEmptyManifest,
 } from "./project-manifest.arb";
+import { describe, expect, it } from "vitest";
 
 describe("dependency management", () => {
   describe("remove single", () => {

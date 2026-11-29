@@ -4,6 +4,7 @@ import {
 } from "../../../src/domain/editor-version";
 
 import assert from "assert";
+import { describe, expect, it } from "vitest";
 
 describe("editor-version", () => {
   describe("parseEditorVersion", () => {

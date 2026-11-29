@@ -9,6 +9,7 @@ import {
   unityRegistryUrl,
 } from "../../../src/domain/registry-url";
 import { someRegistryUrl } from "../../common/data-registry";
+import { describe, expect, it } from "vitest";
 
 describe("get registry auth from upm config", () => {
   const someEmail = "user@mail.com";

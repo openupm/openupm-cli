@@ -10,6 +10,7 @@ import fc from "fast-check";
 import { arbDomainName } from "./domain-name.arb";
 import { someRegistryUrl } from "../../common/data-registry";
 import { unityRegistryUrl } from "../../../src/domain/registry-url";
+import { describe, expect, it } from "vitest";
 
 describe("scoped-registry", () => {
   describe("construction", () => {

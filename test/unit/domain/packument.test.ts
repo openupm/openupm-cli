@@ -11,6 +11,7 @@ import {
 } from "../../../src/domain/packument";
 import { SemanticVersion } from "../../../src/domain/semantic-version";
 import { buildPackument } from "../../common/data-packument";
+import { describe, expect, it } from "vitest";
 
 describe("packument", () => {
   describe("get latest version", () => {

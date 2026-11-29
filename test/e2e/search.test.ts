@@ -1,6 +1,7 @@
 import { ResultCodes } from "../../src/cli/result-codes";
 import { runOpenupm } from "./run";
 import { prepareHomeDirectory } from "./setup/directories";
+import { describe, expect, it } from "vitest";
 
 describe("cmd-search", () => {
   it("should print packument information", async () => {

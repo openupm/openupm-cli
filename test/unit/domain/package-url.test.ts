@@ -2,6 +2,7 @@ import { PackageUrl } from "../../../src/domain/package-url";
 import fc from "fast-check";
 import { arbDomainName } from "./domain-name.arb";
 import { isZod } from "../../../src/domain/zod-utils";
+import { describe, expect, it } from "vitest";
 
 describe("package-url", () => {
   describe("validation", () => {

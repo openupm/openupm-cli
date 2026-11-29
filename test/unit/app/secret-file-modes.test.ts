@@ -3,6 +3,7 @@ import { saveProjectManifestUsing } from "../../../src/app/write-dependencies";
 import { saveUpmConfigFileUsing } from "../../../src/app/write-upm-config";
 import { RegistryUrl } from "../../../src/domain/registry-url";
 import type { WriteTextFile, WriteTextFileOptions } from "../../../src/io/fs";
+import { describe, expect, it } from "vitest";
 
 type RecordedWrite = Readonly<{
   path: string;

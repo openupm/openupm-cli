@@ -1,5 +1,6 @@
 import { decodeBase64, encodeBase64 } from "../../../src/domain/base64";
 import fc from "fast-check";
+import { describe, expect, it } from "vitest";
 
 describe("base 64", () => {
   it("should round-trip", () => {

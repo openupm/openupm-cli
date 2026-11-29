@@ -12,6 +12,7 @@ import { unityRegistryUrl } from "../../../src/domain/registry-url";
 import { VersionNotFoundError } from "../../../src/domain/packument";
 import { DomainName } from "../../../src/domain/domain-name";
 import { SemanticVersion } from "../../../src/domain/semantic-version";
+import { describe, expect, it } from "vitest";
 
 describe("dependency-logging", () => {
   describe("graph", () => {

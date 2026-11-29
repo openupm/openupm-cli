@@ -7,9 +7,10 @@ import {
   prepareTemporaryHomeDirectory,
 } from "./setup/directories";
 import { e2eTestRegistryUrl } from "./setup/test-registry";
+import { describe, expect, it, vi } from "vitest";
 
 describe("login", () => {
-  jest.setTimeout(30000);
+  vi.setConfig({ testTimeout: 30000 });
 
   it("should save a token for the registry", async () => {
     const homeDirectory = await prepareTemporaryHomeDirectory();

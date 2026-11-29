@@ -3,6 +3,7 @@ import {
   tryParseProjectVersionTxt,
   validateProjectVersion,
 } from "../../../src/domain/project-version-txt";
+import { describe, expect, it } from "vitest";
 
 describe("ProjectVersion.txt", () => {
   describe("parsing", () => {

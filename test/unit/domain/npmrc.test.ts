@@ -6,6 +6,7 @@ import {
 } from "../../../src/domain/npmrc";
 
 import { someRegistryUrl } from "../../common/data-registry";
+import { describe, expect, it } from "vitest";
 
 const exampleToken = "123-456-789";
 const normalizedRegistryUrl = `${someRegistryUrl.substring(

@@ -3,6 +3,7 @@ import { buildProjectManifest } from "../common/data-project-manifest";
 import { runOpenupm } from "./run";
 import { prepareHomeDirectory } from "./setup/directories";
 import { prepareUnityProject } from "./setup/project";
+import { describe, expect, test } from "vitest";
 
 describe("list installed packages", () => {
   test("should list installed packages", async () => {

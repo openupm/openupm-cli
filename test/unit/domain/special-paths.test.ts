@@ -10,6 +10,7 @@ import {
   tryGetEditorInstallPath,
   VersionNotSupportedOnOsError,
 } from "../../../src/domain/special-paths";
+import { describe, expect, it, vi } from "vitest";
 
 describe("special-paths", () => {
   describe("home from env", () => {
@@ -36,7 +37,7 @@ describe("special-paths", () => {
 
   describe("install directory", () => {
     it("should be in program files on windows", () => {
-      jest.spyOn(os, "platform").mockReturnValue("win32");
+      vi.spyOn(os, "platform").mockReturnValue("win32");
       const version = makeEditorVersion(2022, 3, 22, "f", 1);
       const expected = "C:\\Program Files\\Unity\\Hub\\Editor\\2022.3.22f1";
 
@@ -46,7 +47,7 @@ describe("special-paths", () => {
     });
 
     it("should be in user dir on linux for versions >= 2019.2", () => {
-      jest.spyOn(os, "platform").mockReturnValue("linux");
+      vi.spyOn(os, "platform").mockReturnValue("linux");
       const version = makeEditorVersion(2022, 3, 22, "f", 1);
       const expected = "~/Unity/Hub/Editor/2022.3.22f1";
 
@@ -56,7 +57,7 @@ describe("special-paths", () => {
     });
 
     it("should be fail on linux for versions < 2019.2", () => {
-      jest.spyOn(os, "platform").mockReturnValue("linux");
+      vi.spyOn(os, "platform").mockReturnValue("linux");
       const version = makeEditorVersion(2018, 3, 1, "f", 1);
       const expected = new VersionNotSupportedOnOsError(version, "linux");
 
@@ -67,7 +68,7 @@ describe("special-paths", () => {
     });
 
     it("should be in applications on mac", () => {
-      jest.spyOn(os, "platform").mockReturnValue("darwin");
+      vi.spyOn(os, "platform").mockReturnValue("darwin");
       const version = makeEditorVersion(2019, 1, 3, "f", 1);
       const expected = "/Applications/Unity/Hub/Editor/2019.1.3f1";
 
@@ -77,7 +78,7 @@ describe("special-paths", () => {
     });
 
     it("should fail for versions < 2018.1", () => {
-      jest.spyOn(os, "platform").mockReturnValue("linux");
+      vi.spyOn(os, "platform").mockReturnValue("linux");
       const version = makeEditorVersion(2017, 4, 3, "f", 1);
       const expected = new EditorVersionNotSupportedError(version);
 
@@ -88,7 +89,7 @@ describe("special-paths", () => {
     });
 
     it("should fail for unsupported os", () => {
-      jest.spyOn(os, "platform").mockReturnValue("haiku");
+      vi.spyOn(os, "platform").mockReturnValue("haiku");
       const version = makeEditorVersion(2022, 2, 3, "f", 1);
       const expected = new OSNotSupportedError("haiku");
 

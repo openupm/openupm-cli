@@ -7,9 +7,10 @@
     "node": "^20.17.0 || >=22.9.0"
   },
   "scripts": {
-    "test:e2e": "jest --testMatch \"**/e2e/**/*.test.ts\" --runInBand",
-    "test:integration": "jest --testMatch \"**/integration/**/*.test.ts\" --runInBand",
-    "test:unit": "jest --testMatch \"**/unit/**/*.test.ts\"",
+    "test:e2e": "vitest run test/e2e --no-file-parallelism",
+    "test:integration": "vitest run test/integration --no-file-parallelism",
+    "test:unit": "vitest run test/unit",
+    "typecheck": "tsc",
     "lint": "eslint .",
     "clean": "node -e \"require('fs').rmSync('lib', { recursive: true, force: true })\"",
     "build": "npm run clean && tsc -p tsconfig.build.json",
@@ -38,7 +39,6 @@
     "@npm/types": "^1.0.2",
     "@types/cli-table": "^0.3.4",
     "@types/fs-extra": "^11.0.3",
-    "@types/jest": "^30.0.0",
     "@types/libnpmsearch": "^2.0.4",
     "@types/node": "^20.19.43",
     "@types/pkginfo": "^0.4.1",
@@ -51,12 +51,12 @@
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-jsdoc": "^62.9.0",
     "fast-check": "^3.16.0",
-    "jest": "^30.5.2",
     "nock": "^13.5.5",
     "prettier": "^2.8.8",
-    "ts-jest": "^29.4.15",
     "typescript": "^5.5.4",
-    "typescript-eslint": "^8.72.1"
+    "typescript-eslint": "^8.72.1",
+    "vite": "^6.4.6",
+    "vitest": "^4.1.12"
   },
   "dependencies": {
     "@commander-js/extra-typings": "^9.5.0",
@@ -80,7 +80,6 @@
     "zod": "^4.6.6"
   },
   "overrides": {
-    "test-exclude": "^8.0.0",
     "glob": "^14.0.4",
     "minimatch": "^11.0.5"
   }

@@ -27,6 +27,7 @@ import { SemanticVersion } from "../../../src/domain/semantic-version";
 import { buildProjectManifest } from "../../common/data-project-manifest";
 import { someRegistryUrl } from "../../common/data-registry";
 import { arbDomainName } from "./domain-name.arb";
+import { describe, expect, it } from "vitest";
 
 describe("project-manifest", () => {
   describe("set dependency", () => {

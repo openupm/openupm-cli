@@ -18,6 +18,7 @@ import { buildPackument } from "../../common/data-packument";
 import { someRegistryUrl } from "../../common/data-registry";
 import { mockUnityDocPages } from "../docs.mock";
 import { mockRegistryPackuments } from "../registry.mock";
+import { afterEach, describe, expect, it } from "vitest";
 
 describe("dependency resolving", () => {
   const sources: Registry[] = [

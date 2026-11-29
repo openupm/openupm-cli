@@ -1,6 +1,7 @@
 import { queryAllRegistriesLazy } from "../../../src/app/query-registries";
 import { Registry } from "../../../src/domain/registry";
 import { otherRegistry, someRegistry } from "../../common/data-registry";
+import { describe, expect, it, vi } from "vitest";
 
 describe("sources", () => {
   describe("query registries lazy", () => {
@@ -32,7 +33,7 @@ describe("sources", () => {
 
     it("should stop query when encountering an error", async () => {
       const sources = [someRegistry, otherRegistry];
-      const fn = jest.fn();
+      const fn = vi.fn();
 
       await queryAllRegistriesLazy(sources, (source) => {
         fn(source.url);

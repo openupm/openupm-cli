@@ -3,6 +3,7 @@ import type { LogLevel } from "../../../src/cli/logger";
 import { PackumentNotFoundError } from "../../../src/domain/common-errors";
 import { DomainName } from "../../../src/domain/domain-name";
 import { makeMockLogger } from "../../common/log.mock";
+import { describe, expect, it } from "vitest";
 
 function makeLogger(level: LogLevel) {
   const log = makeMockLogger();

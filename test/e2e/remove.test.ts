@@ -6,6 +6,7 @@ import { getProjectManifest } from "./check/project-manifest";
 import { runOpenupm } from "./run";
 import { prepareHomeDirectory } from "./setup/directories";
 import { prepareUnityProject } from "./setup/project";
+import { describe, expect, it } from "vitest";
 
 describe("remove packages", () => {
   it("should not accept package reference with version", async () => {

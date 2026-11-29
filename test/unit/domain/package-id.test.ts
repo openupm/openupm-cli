@@ -1,6 +1,7 @@
 import { isPackageId } from "../../../src/domain/package-id";
 import fc from "fast-check";
 import { arbDomainName } from "./domain-name.arb";
+import { describe, expect, it } from "vitest";
 
 describe("package-id", () => {
   describe("validate", () => {
@@ -15,9 +16,9 @@ describe("package-id", () => {
 
     it("should not be ok for just name", () => {
       fc.assert(
-        fc.property(arbDomainName, (packumentName) =>
-          expect(isPackageId(packumentName)).toBeFalsy()
-        )
+        fc.property(arbDomainName, (packumentName) => {
+          expect(isPackageId(packumentName)).toBeFalsy();
+        })
       );
     });
 

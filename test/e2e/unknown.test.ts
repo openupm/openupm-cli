@@ -1,5 +1,6 @@
 import { runOpenupm } from "./run";
 import { prepareHomeDirectory } from "./setup/directories";
+import { describe, expect, it } from "vitest";
 
 describe("unknown command", () => {
   it("should warn of unknown command", async () => {

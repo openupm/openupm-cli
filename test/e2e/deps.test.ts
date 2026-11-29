@@ -1,6 +1,7 @@
 import { ResultCodes } from "../../src/cli/result-codes";
 import { runOpenupm } from "./run";
 import { prepareHomeDirectory } from "./setup/directories";
+import { describe, expect, it } from "vitest";
 
 describe("print package dependencies", () => {
   it("should print dependencies for an openupm package with version", async () => {

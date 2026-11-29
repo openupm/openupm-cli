@@ -5,6 +5,7 @@ import {
   RegistryUnreachableError,
 } from "../../../src/io/common-errors";
 import { someRegistryUrl } from "../../common/data-registry";
+import { describe, expect, it } from "vitest";
 
 describe("common error utilities", () => {
   describe("make registry interaction errors", () => {

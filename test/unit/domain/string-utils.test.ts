@@ -1,4 +1,5 @@
 import { splitLines } from "../../../src/domain/string-utils";
+import { describe, expect, it } from "vitest";
 
 describe("string utils", () => {
   describe("split into lines", () => {
