@@ -1,4 +1,4 @@
-import type { Logger } from "../../src/cli/logger";
+import type { Logger } from "../../src/cli/logger.js";
 import { type Mocked, vi } from "vitest";
 
 /**

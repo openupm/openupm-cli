@@ -5,8 +5,8 @@ import {
   NoSystemUserProfilePath,
   parseUpmConfig,
   serializeUpmConfig,
-} from "../../../src/domain/upm-config";
-import { someRegistryUrl } from "../../common/data-registry";
+} from "../../../src/domain/upm-config.js";
+import { someRegistryUrl } from "../../common/data-registry.js";
 import { describe, expect, it } from "vitest";
 
 describe("upm config", () => {

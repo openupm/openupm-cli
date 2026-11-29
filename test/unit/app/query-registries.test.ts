@@ -1,6 +1,6 @@
-import { queryAllRegistriesLazy } from "../../../src/app/query-registries";
-import { Registry } from "../../../src/domain/registry";
-import { otherRegistry, someRegistry } from "../../common/data-registry";
+import { queryAllRegistriesLazy } from "../../../src/app/query-registries.js";
+import type { Registry } from "../../../src/domain/registry.js";
+import { otherRegistry, someRegistry } from "../../common/data-registry.js";
 import { describe, expect, it, vi } from "vitest";
 
 describe("sources", () => {

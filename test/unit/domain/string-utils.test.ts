@@ -1,4 +1,4 @@
-import { splitLines } from "../../../src/domain/string-utils";
+import { splitLines } from "../../../src/domain/string-utils.js";
 import { describe, expect, it } from "vitest";
 
 describe("string utils", () => {

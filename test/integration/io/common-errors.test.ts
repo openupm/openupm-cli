@@ -1,10 +1,10 @@
 import {
   makeRegistryInteractionError,
-  HttpErrorLike,
+  type HttpErrorLike,
   RegistryAuthenticationError,
   RegistryUnreachableError,
-} from "../../../src/io/common-errors";
-import { someRegistryUrl } from "../../common/data-registry";
+} from "../../../src/io/common-errors.js";
+import { someRegistryUrl } from "../../common/data-registry.js";
 import { describe, expect, it } from "vitest";
 
 describe("common error utilities", () => {

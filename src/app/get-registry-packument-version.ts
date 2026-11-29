@@ -1,17 +1,17 @@
-import { AsyncResult, Err } from "ts-results-es";
-import { PackumentNotFoundError } from "../domain/common-errors";
-import { DomainName } from "../domain/domain-name";
-import { ResolvableVersion } from "../domain/package-spec";
+import { type AsyncResult, Err } from "ts-results-es";
+import { PackumentNotFoundError } from "../domain/common-errors.js";
+import type { DomainName } from "../domain/domain-name.js";
+import type { ResolvableVersion } from "../domain/package-spec.js";
 import {
-  ResolvePackumentVersionError,
+  type ResolvePackumentVersionError,
   tryResolvePackumentVersion,
-  UnityPackument,
-  UnityPackumentVersion,
-} from "../domain/packument";
-import { Registry } from "../domain/registry";
-import { RegistryUrl } from "../domain/registry-url";
-import { resultifyAsyncOp } from "../domain/result-utils";
-import type { GetRegistryPackument } from "../io/registry";
+  type UnityPackument,
+  type UnityPackumentVersion,
+} from "../domain/packument.js";
+import type { Registry } from "../domain/registry.js";
+import type { RegistryUrl } from "../domain/registry-url.js";
+import { resultifyAsyncOp } from "../domain/result-utils.js";
+import type { GetRegistryPackument } from "../io/registry.js";
 
 /**
  * A successfully resolved packument-version.

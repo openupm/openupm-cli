@@ -1,21 +1,21 @@
-import { default as npmSearch, default as search } from "libnpmsearch";
+import { default as npmSearch, type default as search } from "libnpmsearch";
 import { loginCouch } from "npm-profile";
 import npmFetch from "npm-registry-fetch";
-import { noopLogger } from "../../../src/domain/logging";
+import { noopLogger } from "../../../src/domain/logging.js";
 import {
-  HttpErrorLike,
+  type HttpErrorLike,
   RegistryAuthenticationError,
   RegistryUnreachableError,
-} from "../../../src/io/common-errors";
-import { DomainName } from "../../../src/domain/domain-name";
-import type { Registry } from "../../../src/domain/registry";
+} from "../../../src/io/common-errors.js";
+import { DomainName } from "../../../src/domain/domain-name.js";
+import type { Registry } from "../../../src/domain/registry.js";
 import {
   getAllRegistryPackumentsUsing,
   getAuthTokenUsing,
   getRegistryPackumentUsing,
   searchRegistryUsing,
-} from "../../../src/io/registry";
-import { someRegistry, someRegistryUrl } from "../../common/data-registry";
+} from "../../../src/io/registry.js";
+import { someRegistry, someRegistryUrl } from "../../common/data-registry.js";
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("npm-registry-fetch");

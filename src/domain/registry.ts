@@ -1,6 +1,7 @@
-import npmFetch, { type AuthOptions } from "npm-registry-fetch";
-import { encodeBase64 } from "./base64";
-import { RegistryUrl, unityRegistryUrl } from "./registry-url";
+import type npmFetch from "npm-registry-fetch";
+import type { AuthOptions } from "npm-registry-fetch";
+import { encodeBase64 } from "./base64.js";
+import { type RegistryUrl, unityRegistryUrl } from "./registry-url.js";
 
 /**
  * Represents a remote npm-registry.

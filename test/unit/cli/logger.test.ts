@@ -1,4 +1,4 @@
-import { makeStreamLogger } from "../../../src/cli/logger";
+import { makeStreamLogger } from "../../../src/cli/logger.js";
 import { describe, expect, it, vi } from "vitest";
 
 describe("logger", () => {

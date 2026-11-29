@@ -2,6 +2,7 @@
   "name": "openupm-cli",
   "version": "5.0.6",
   "preferGlobal": true,
+  "type": "module",
   "description": "openupm command line interface",
   "engines": {
     "node": "^20.17.0 || >=22.9.0"
@@ -41,7 +42,6 @@
     "@types/fs-extra": "^11.0.3",
     "@types/libnpmsearch": "^2.0.4",
     "@types/node": "^20.19.43",
-    "@types/pkginfo": "^0.4.1",
     "@types/promptly": "^3.0.3",
     "@types/request": "^2.48.12",
     "@types/semver": "^7.8.0",
@@ -66,11 +66,9 @@
     "commander": "^9.5.0",
     "fs-extra": "^10.1.0",
     "libnpmsearch": "^9.0.1",
-    "mkdirp": "^3.0.1",
     "node-fetch": "^2.7.0",
     "npm-profile": "^12.0.2",
     "npm-registry-fetch": "^19.1.1",
-    "pkginfo": "^0.4.1",
     "promptly": "^3.2.0",
     "semver": "^7.5.4",
     "ts-custom-error": "^3.3.1",

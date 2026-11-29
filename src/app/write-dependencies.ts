@@ -1,9 +1,9 @@
 import {
   manifestPathFor,
   serializeProjectManifest,
-  UnityProjectManifest,
-} from "../domain/project-manifest";
-import { WriteTextFile } from "../io/fs";
+  type UnityProjectManifest,
+} from "../domain/project-manifest.js";
+import type { WriteTextFile } from "../io/fs.js";
 
 /**
  * Function for replacing the project manifest for a Unity project.

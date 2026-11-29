@@ -1,7 +1,10 @@
 import nock from "nock";
 import npmFetch, { type AuthOptions } from "npm-registry-fetch";
-import { makeNpmFetchOptions, Registry } from "../../../src/domain/registry";
-import { someRegistryUrl } from "../../common/data-registry";
+import {
+  makeNpmFetchOptions,
+  type Registry,
+} from "../../../src/domain/registry.js";
+import { someRegistryUrl } from "../../common/data-registry.js";
 import { describe, expect, it } from "vitest";
 
 describe("npm registry", () => {

@@ -1,8 +1,8 @@
-import { DomainName } from "./domain-name";
-import { ResolvePackumentVersionError } from "./packument";
-import { recordEntries } from "./record-utils";
-import { RegistryUrl } from "./registry-url";
-import { SemanticVersion } from "./semantic-version";
+import type { DomainName } from "./domain-name.js";
+import type { ResolvePackumentVersionError } from "./packument.js";
+import { recordEntries } from "./record-utils.js";
+import type { RegistryUrl } from "./registry-url.js";
+import type { SemanticVersion } from "./semantic-version.js";
 
 export enum NodeType {
   Unresolved,

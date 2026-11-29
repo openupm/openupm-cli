@@ -1,12 +1,12 @@
 import fse from "fs-extra";
 import fs from "fs/promises";
-import { Dirent } from "node:fs";
+import type { Dirent } from "node:fs";
 import {
   getDirectoriesInFs,
   readTextFile,
   writeTextFile,
-} from "../../../src/io/fs";
-import { makeNodeError } from "./node-error.mock";
+} from "../../../src/io/fs.js";
+import { makeNodeError } from "./node-error.mock.js";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 // vitest types the readdir mock with its last overload, which returns entries

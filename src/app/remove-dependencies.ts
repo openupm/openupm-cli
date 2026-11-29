@@ -1,17 +1,17 @@
-import { AsyncResult } from "ts-results-es";
-import { PackumentNotFoundError } from "../domain/common-errors";
-import { tryRemoveProjectDependencies } from "../domain/dependency-management";
-import { DomainName } from "../domain/domain-name";
-import { partialApply } from "../domain/fp-utils";
-import { DebugLog } from "../domain/logging";
-import {
+import type { AsyncResult } from "ts-results-es";
+import type { PackumentNotFoundError } from "../domain/common-errors.js";
+import { tryRemoveProjectDependencies } from "../domain/dependency-management.js";
+import type { DomainName } from "../domain/domain-name.js";
+import { partialApply } from "../domain/fp-utils.js";
+import type { DebugLog } from "../domain/logging.js";
+import type {
   UnityProjectManifest,
-  type DependencyVersion,
-} from "../domain/project-manifest";
-import { resultifyAsyncOp } from "../domain/result-utils";
-import { type ReadTextFile, type WriteTextFile } from "../io/fs";
-import { loadProjectManifestUsing } from "./get-dependencies";
-import { saveProjectManifestUsing } from "./write-dependencies";
+  DependencyVersion,
+} from "../domain/project-manifest.js";
+import { resultifyAsyncOp } from "../domain/result-utils.js";
+import type { ReadTextFile, WriteTextFile } from "../io/fs.js";
+import { loadProjectManifestUsing } from "./get-dependencies.js";
+import { saveProjectManifestUsing } from "./write-dependencies.js";
 
 /**
  * Contains information about a package that was removed from a project.

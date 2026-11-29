@@ -1,12 +1,12 @@
 import path from "path";
 import fse from "fs-extra";
-import { ResultCodes } from "../../src/cli/result-codes";
-import { runOpenupm } from "./run";
+import { ResultCodes } from "../../src/cli/result-codes.js";
+import { runOpenupm } from "./run.js";
 import {
   dropDirectory,
   prepareTemporaryHomeDirectory,
-} from "./setup/directories";
-import { e2eTestRegistryUrl } from "./setup/test-registry";
+} from "./setup/directories.js";
+import { e2eTestRegistryUrl } from "./setup/test-registry.js";
 import { describe, expect, it, vi } from "vitest";
 
 describe("login", () => {

@@ -1,4 +1,4 @@
-import chalk, { Chalk } from "chalk";
+import chalk, { type Chalk } from "chalk";
 
 /**
  * The levels at which messages can be logged, from least to most severe.

@@ -1,16 +1,16 @@
 #!/usr/bin/env node
 
 import updateNotifier from "update-notifier";
-import pkg from "../package.json";
-import { makeOpenupmCli } from "./cli";
-import { makeStreamLogger } from "./cli/logger";
-import type { DebugLog } from "./domain/logging";
+import { makeOpenupmCli } from "./cli/index.js";
+import { makeStreamLogger } from "./cli/logger.js";
+import type { DebugLog } from "./domain/logging.js";
 import {
   getAllRegistryPackumentsUsing,
   getAuthTokenUsing,
   getRegistryPackumentUsing,
   searchRegistryUsing,
-} from "./io/registry";
+} from "./io/registry.js";
+import { packageJson } from "./package-json.js";
 
 // Composition root
 
@@ -54,7 +54,7 @@ const openupmCli = makeOpenupmCli(
 
 // Update in case of update
 
-const notifier = updateNotifier({ pkg });
+const notifier = updateNotifier({ pkg: packageJson });
 notifier.notify();
 
 // Run app

@@ -1,5 +1,5 @@
-import { runOpenupm } from "./run";
-import { prepareHomeDirectory } from "./setup/directories";
+import { runOpenupm } from "./run.js";
+import { prepareHomeDirectory } from "./setup/directories.js";
 import { describe, expect, it } from "vitest";
 
 describe("unknown command", () => {

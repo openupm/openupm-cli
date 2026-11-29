@@ -1,27 +1,27 @@
-import { PackumentNotFoundError } from "../domain/common-errors";
+import { PackumentNotFoundError } from "../domain/common-errors.js";
 import {
-  DependencyGraph,
+  type DependencyGraph,
   makeGraphFromSeed,
   markBuiltInResolved,
   markFailed,
   markRemoteResolved,
   tryGetNextUnresolved,
-} from "../domain/dependency-graph";
-import { DomainName } from "../domain/domain-name";
-import { partialApply } from "../domain/fp-utils";
-import { type WarnLog } from "../domain/logging";
+} from "../domain/dependency-graph.js";
+import { DomainName } from "../domain/domain-name.js";
+import { partialApply } from "../domain/fp-utils.js";
+import type { WarnLog } from "../domain/logging.js";
 import {
-  ResolvePackumentVersionError,
+  type ResolvePackumentVersionError,
   tryResolvePackumentVersion,
-} from "../domain/packument";
-import { recordEntries } from "../domain/record-utils";
-import { Registry } from "../domain/registry";
-import { RegistryUrl } from "../domain/registry-url";
-import { SemanticVersion } from "../domain/semantic-version";
-import { isZod } from "../domain/zod-utils";
-import type { GetRegistryPackument } from "../io/registry";
-import { type CheckUrlExists } from "../io/www";
-import { checkIsBuiltInPackageUsing } from "./built-in-package-check";
+} from "../domain/packument.js";
+import { recordEntries } from "../domain/record-utils.js";
+import type { Registry } from "../domain/registry.js";
+import type { RegistryUrl } from "../domain/registry-url.js";
+import { SemanticVersion } from "../domain/semantic-version.js";
+import { isZod } from "../domain/zod-utils.js";
+import type { GetRegistryPackument } from "../io/registry.js";
+import type { CheckUrlExists } from "../io/www.js";
+import { checkIsBuiltInPackageUsing } from "./built-in-package-check.js";
 
 /**
  * Resolves all dependencies for a package.
