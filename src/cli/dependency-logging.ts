@@ -1,4 +1,4 @@
-import type { Chalk } from "chalk";
+import type { ChalkInstance } from "chalk";
 import { PackumentNotFoundError } from "../domain/common-errors.js";
 import {
   type DependencyGraph,
@@ -52,11 +52,11 @@ export function stringifyDependencyGraph(
   graph: DependencyGraph,
   rootPackage: DomainName,
   rootVersion: SemanticVersion,
-  chalk?: Chalk
+  chalk?: ChalkInstance
 ): readonly string[] {
   const printedRefs = new Set<PackageSpec>();
 
-  function tryColor(chalk: Chalk | undefined, s: string) {
+  function tryColor(chalk: ChalkInstance | undefined, s: string) {
     return chalk !== undefined ? chalk(s) : s;
   }
 
