@@ -14,6 +14,7 @@ import {
   ManifestMalformedError,
   ManifestMissingError,
 } from "../app/get-dependencies.js";
+import { DependencyGraphTooLargeError } from "../app/resolve-dependencies.js";
 import {
   EditorVersionNotSupportedError,
   PackumentNotFoundError,
@@ -78,6 +79,12 @@ function makeErrorMessageFor(error: unknown): string | null {
       `"${error.packageSpec}" has one or more unresolved dependencies and was not added.${EOL}` +
       `${error.dependencies.map(stringifyUnresolvedDependency).join(EOL)}`
     );
+  if (error instanceof DependencyGraphTooLargeError)
+    return `Dependency resolution stopped because the dependency graph exceeded ${
+      error.limit
+    } ${
+      error.limitKind === "nodes" ? "packages" : "levels"
+    }. The registry data looks broken.`;
   if (error instanceof NoVersionsError)
     return `"${error.packageName}" can not be added because it has no published versions.`;
   if (error instanceof VersionNotFoundError)
@@ -120,6 +127,8 @@ function tryMakeFixSuggestionFor(error: unknown): string | null {
     return "Add a different version or run with --force to add anyway.";
   if (error instanceof UnresolvedDependenciesError)
     return "Resolve the dependency issues or run with --force to add anyway.";
+  if (error instanceof DependencyGraphTooLargeError)
+    return "Report the package to the registry maintainer; the metadata is likely corrupted.";
   if (error instanceof VersionNotFoundError)
     return `Make sure you chose the right version. Here is a list of your options:${EOL}${error.availableVersions.join(
       ", "

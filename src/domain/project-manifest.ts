@@ -261,5 +261,5 @@ export function serializeProjectManifest(
       ),
     };
 
-  return JSON.stringify(manifest, null, 2);
+  return JSON.stringify(manifest, null, 2) + "\n";
 }

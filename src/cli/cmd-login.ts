@@ -92,7 +92,11 @@ openupm login -r https://packages.my-registry.com -u user123 -p ****** -e user12
         // query parameters
         const username = options.username ?? (await promptUsername());
         const password = options.password ?? (await promptPassword());
-        const email = options.email ?? (await promptEmail());
+        // The email is optional for token auth (Unity treats it that way), so
+        // only ask for it when basic auth needs it.
+        const email = options.basicAuth
+          ? (options.email ?? (await promptEmail()))
+          : (options.email ?? undefined);
         const loginRegistry = options.registry ?? (await promptRegistryUrl());
 
         await login(

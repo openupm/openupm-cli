@@ -32,7 +32,7 @@ export async function loginUsing(
   debugLog: DebugLog,
   username: string,
   password: string,
-  email: string,
+  email: string | undefined,
   alwaysAuth: boolean,
   registry: RegistryUrl,
   configPath: string,

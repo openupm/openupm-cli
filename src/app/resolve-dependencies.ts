@@ -1,6 +1,8 @@
+import { CustomError } from "ts-custom-error";
 import { PackumentNotFoundError } from "../domain/common-errors.js";
 import {
   type DependencyGraph,
+  graphNodeCount,
   makeGraphFromSeed,
   markBuiltInResolved,
   markFailed,
@@ -22,6 +24,36 @@ import { isZod } from "../domain/zod-utils.js";
 import type { GetRegistryPackument } from "../io/registry.js";
 import type { CheckUrlExists } from "../io/www.js";
 import { checkIsBuiltInPackageUsing } from "./built-in-package-check.js";
+
+/**
+ * The maximum number of distinct package versions that dependency resolution
+ * will visit before giving up.
+ */
+export const maxDependencyGraphNodes = 2000;
+
+/**
+ * The maximum depth of the dependency chain that resolution will follow.
+ */
+export const maxDependencyGraphDepth = 100;
+
+/**
+ * Error for when dependency resolution encounters a graph that is too large to
+ * be real. This happens when a registry returns broken or hostile metadata.
+ */
+export class DependencyGraphTooLargeError extends CustomError {
+  constructor(
+    /**
+     * Which limit was exceeded.
+     */
+    public readonly limitKind: "nodes" | "depth",
+    /**
+     * The limit that was exceeded.
+     */
+    public readonly limit: number
+  ) {
+    super();
+  }
+}
 
 /**
  * Resolves all dependencies for a package.
@@ -48,13 +80,27 @@ export function resolveDependenciesUsing(
     getRegistryPackument
   );
 
+  // Depth is tracked per package node, not per resolution step: a wide graph
+  // with many siblings is fine as long as no chain gets too long.
+  const nodeKey = (name: DomainName, version: SemanticVersion) =>
+    `${name}@${version}`;
+  const nodeDepths = new Map<string, number>();
+  nodeDepths.set(nodeKey(packageName, version), 0);
+
   async function resolveRecursively(
     graph: DependencyGraph
   ): Promise<DependencyGraph> {
+    if (graphNodeCount(graph) > maxDependencyGraphNodes)
+      throw new DependencyGraphTooLargeError("nodes", maxDependencyGraphNodes);
+
     const nextUnresolved = tryGetNextUnresolved(graph);
     if (nextUnresolved === null) return graph;
 
     const [currentPackageName, currentVersion] = nextUnresolved;
+    const currentDepth =
+      nodeDepths.get(nodeKey(currentPackageName, currentVersion)) ?? 0;
+    if (currentDepth > maxDependencyGraphDepth)
+      throw new DependencyGraphTooLargeError("depth", maxDependencyGraphDepth);
 
     const isBuiltIn = await checkIsBuiltInPackage(
       currentPackageName,
@@ -89,6 +135,15 @@ export function resolveDependenciesUsing(
         currentVersion,
         warnLog
       );
+      for (const [dependencyName, dependencyVersion] of recordEntries(
+        validDependencies
+      )) {
+        const dependencyKey = nodeKey(dependencyName, dependencyVersion);
+        const dependencyDepth = currentDepth + 1;
+        const knownDepth = nodeDepths.get(dependencyKey);
+        if (knownDepth === undefined || dependencyDepth < knownDepth)
+          nodeDepths.set(dependencyKey, dependencyDepth);
+      }
       graph = markRemoteResolved(
         graph,
         currentPackageName,

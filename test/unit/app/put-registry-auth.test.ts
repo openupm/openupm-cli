@@ -161,6 +161,22 @@ describe("put registry auth into upm config", () => {
     });
   });
 
+  it("should store a provided email for a token entry", () => {
+    const actual = putRegistryAuthIntoUpmConfig(null, someRegistryUrl, {
+      token: someToken,
+      email: someEmail,
+    });
+
+    expect(actual).toEqual({
+      npmAuth: {
+        [someRegistryUrl]: {
+          token: someToken,
+          email: someEmail,
+        },
+      },
+    });
+  });
+
   it("should keep always auth if no replacement was provided", () => {
     const initial: UpmConfig = {
       npmAuth: {

@@ -52,10 +52,18 @@ const openupmCli = makeOpenupmCli(
   debugLogToConsole
 );
 
-// Update in case of update
-
-const notifier = updateNotifier({ pkg: packageJson });
-notifier.notify();
+// Update in case of update. Skip the check in CI so builds do not depend on
+// a third-party request.
+const ciValue = process.env["CI"];
+const isCi =
+  ciValue !== undefined &&
+  ciValue !== "" &&
+  ciValue !== "0" &&
+  ciValue.toLowerCase() !== "false";
+if (!isCi) {
+  const notifier = updateNotifier({ pkg: packageJson });
+  notifier.notify();
+}
 
 // Run app
 

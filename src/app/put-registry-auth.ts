@@ -21,7 +21,7 @@ function mergeEntries(
   if ("token" in newEntry) {
     return removeExplicitUndefined({
       token: newEntry.token,
-      email: oldEntry?.email,
+      email: newEntry.email ?? oldEntry?.email,
       alwaysAuth,
     });
   }
