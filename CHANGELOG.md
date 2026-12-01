@@ -1,3 +1,10 @@
+## [5.0.8](https://github.com/openupm/openupm-cli/compare/5.0.7...5.0.8) (2026-12-01)
+
+
+### Bug Fixes
+
+* harden output, manifest writes and dependency limits ([#445](https://github.com/openupm/openupm-cli/issues/445)) ([8a478dd](https://github.com/openupm/openupm-cli/commit/8a478dde679b938eabb7a92335d805a2321f8549))
+
 ## [5.0.7](https://github.com/openupm/openupm-cli/compare/5.0.6...5.0.7) (2026-12-01)
 
 
