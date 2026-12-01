@@ -1,3 +1,10 @@
+## [5.0.7](https://github.com/openupm/openupm-cli/compare/5.0.6...5.0.7) (2026-12-01)
+
+
+### Bug Fixes
+
+* release the ESM migration ([6896b32](https://github.com/openupm/openupm-cli/commit/6896b321622ee1784b5ed3b956c63911600622cb))
+
 ## [5.0.6](https://github.com/openupm/openupm-cli/compare/5.0.5...5.0.6) (2026-11-28)
 
 
