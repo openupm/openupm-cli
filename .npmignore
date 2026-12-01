@@ -3,6 +3,11 @@
 .eslintrc.js
 eslint.config.js
 vitest.config.js
+.all-contributorsrc
+.prettierrc
+.prettierignore
+tsconfig.build.json
+mise.toml
 test/
 .vscode/
 src/

@@ -183,6 +183,7 @@ export async function addDependenciesUsing(
 
   const saveProjectManifest = partialApply(
     saveProjectManifestUsing,
+    readTextFile,
     writeTextFile
   );
 

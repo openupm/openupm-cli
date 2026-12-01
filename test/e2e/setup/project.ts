@@ -8,11 +8,12 @@ import {
 } from "../../../src/domain/project-manifest.js";
 import { projectVersionTxtPathFor } from "../../../src/domain/project-version-txt.js";
 import { saveProjectManifestUsing } from "../../../src/app/write-dependencies.js";
-import { writeTextFile } from "../../../src/io/fs.js";
+import { readTextFile, writeTextFile } from "../../../src/io/fs.js";
 import { dropDirectory } from "./directories.js";
 
 const writeProjectManifest = partialApply(
   saveProjectManifestUsing,
+  readTextFile,
   writeTextFile
 );
 

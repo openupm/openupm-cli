@@ -56,6 +56,7 @@ export function removeDependenciesUsing(
 
   const saveProjectManifest = partialApply(
     saveProjectManifestUsing,
+    readTextFile,
     writeTextFile
   );
 

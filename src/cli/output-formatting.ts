@@ -32,22 +32,35 @@ export function formatAsTable(
   function getTableRow(
     packument: TableablePackument
   ): [string, string, string] {
-    const name = packument.name;
+    const name = sanitizeForTerminal(packument.name);
     // Search results carry the latest version in `dist-tags`. Degrade to an
     // empty cell instead of crashing on registries that omit it.
-    const version = tryGetLatestVersion(packument) ?? "";
+    const version = sanitizeForTerminal(tryGetLatestVersion(packument) ?? "");
     let date = "";
     if (packument.time && packument.time.modified)
       date = packument.time.modified.split("T")[0]!;
     if (packument.date) {
       date = packument.date.toISOString().slice(0, 10);
     }
-    return [name, version, date];
+    return [name, version, sanitizeForTerminal(date)];
   }
 
   const rows = packuments.map(getTableRow);
   rows.forEach((row) => table.push(row));
   return table.toString();
+}
+
+/**
+ * Removes control characters that could manipulate the terminal, such as ANSI
+ * escape sequences, from a string that comes from a package registry. Tabs and
+ * newlines are kept because package descriptions use them.
+ * @param value The untrusted string.
+ * @returns The string without terminal control characters.
+ */
+export function sanitizeForTerminal(value: string): string {
+  // Strip C0 and C1 controls except tab (0x09) and newline (0x0A).
+  // eslint-disable-next-line no-control-regex
+  return value.replace(/[\u0000-\u0008\u000b-\u001f\u007f-\u009f]/g, "");
 }
 
 /**
@@ -70,8 +83,12 @@ export function formatPackumentInfo(
   const ver = tryGetDisplayVersion(packument);
   if (ver === null) throw new NoVersionsError(packument.name);
   const verInfo = packument.versions[ver]!;
-  const license = verInfo.license || "proprietary or unlicensed";
-  const displayName = verInfo.displayName;
+  const license = sanitizeForTerminal(
+    verInfo.license || "proprietary or unlicensed"
+  );
+  const displayName = verInfo.displayName
+    ? sanitizeForTerminal(verInfo.displayName)
+    : undefined;
   const description = verInfo.description || packument.description;
   const keywords = verInfo.keywords || packument.keywords;
   const homepage = verInfo.homepage;
@@ -88,25 +105,34 @@ export function formatPackumentInfo(
   }
 
   output += eol;
-  output += `${chalk.greenBright(packument.name)}@${chalk.greenBright(
-    ver
+  output += `${chalk.greenBright(
+    sanitizeForTerminal(packument.name)
+  )}@${chalk.greenBright(
+    sanitizeForTerminal(ver)
   )} | ${chalk.green(license)} | versions: ${chalk.yellow(
     versionCount
   )}${eol}${eol}`;
 
   if (displayName) output += chalk.greenBright(displayName) + eol;
-  if (description) output += description + eol;
+  if (description)
+    output += sanitizeForTerminal(description) + eol;
   if (description && description.includes("\n")) output += eol;
-  if (homepage) output += chalk.cyan(homepage) + eol;
-  if (keywords) output += `keywords: ${keywords.join(", ")}` + eol;
+  if (homepage) output += chalk.cyan(sanitizeForTerminal(homepage)) + eol;
+  if (keywords)
+    output += `keywords: ${keywords.map(sanitizeForTerminal).join(", ")}` + eol;
 
   if (dist) {
     output += eol;
     output += `dist${eol}`;
-    output += `.tarball: ${chalk.cyan(dist.tarball)}${eol}`;
-    if (dist.shasum) output += `.shasum: ${chalk.yellow(dist.shasum)}${eol}`;
+    output += `.tarball: ${chalk.cyan(sanitizeForTerminal(dist.tarball))}${eol}`;
+    if (dist.shasum)
+      output += `.shasum: ${chalk.yellow(
+        sanitizeForTerminal(dist.shasum)
+      )}${eol}`;
     if (dist.integrity)
-      output += `.integrity: ${chalk.yellow(dist.integrity)}${eol}`;
+      output += `.integrity: ${chalk.yellow(
+        sanitizeForTerminal(dist.integrity)
+      )}${eol}`;
   }
 
   if (dependencies && recordKeys(dependencies).length > 0) {
@@ -116,22 +142,24 @@ export function formatPackumentInfo(
       .sort()
       .reduce(
         (acc, dependencyName) =>
-          `${acc + chalk.yellow(dependencyName)} ${
-            dependencies[dependencyName]
-          }${eol}`,
+          `${acc + chalk.yellow(
+            sanitizeForTerminal(dependencyName)
+          )} ${sanitizeForTerminal(dependencies[dependencyName] ?? "")}${eol}`,
         ""
       );
   }
 
   output += eol;
-  output += `latest: ${chalk.greenBright(ver)}${eol}`;
+  output += `latest: ${chalk.greenBright(sanitizeForTerminal(ver))}${eol}`;
 
   output += eol;
-  output += `published at ${chalk.yellow(time)}${eol}`;
+  output += `published at ${chalk.yellow(
+    time === undefined ? "unknown" : sanitizeForTerminal(time)
+  )}${eol}`;
 
   output += eol;
   output += `versions:${eol}${Object.keys(packument.versions)
-    .map((version) => "  " + chalk.greenBright(version))
+    .map((version) => "  " + chalk.greenBright(sanitizeForTerminal(version)))
     .join(eol)}`;
 
   return output;
