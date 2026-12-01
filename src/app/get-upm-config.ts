@@ -3,8 +3,8 @@ import {
   parseUpmConfig,
   UpmConfigMalformedError,
   type UpmConfig,
-} from "../domain/upm-config";
-import { ReadTextFile } from "../io/fs";
+} from "../domain/upm-config.js";
+import type { ReadTextFile } from "../io/fs.js";
 
 /**
  * Makes a short, user-facing description of a config parse error.

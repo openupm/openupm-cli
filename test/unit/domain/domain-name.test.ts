@@ -1,5 +1,6 @@
-import { isZod } from "../../../src/domain/zod-utils";
-import { DomainName } from "../../../src/domain/domain-name";
+import { isZod } from "../../../src/domain/zod-utils.js";
+import { DomainName } from "../../../src/domain/domain-name.js";
+import { describe, expect, it } from "vitest";
 
 describe("domain-name", () => {
   describe("validation", () => {

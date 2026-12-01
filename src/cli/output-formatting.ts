@@ -4,10 +4,10 @@ import {
   NoVersionsError,
   tryGetDisplayVersion,
   tryGetLatestVersion,
-  UnityPackument,
-  VersionedPackument,
-} from "../domain/packument";
-import { recordKeys } from "../domain/record-utils";
+  type UnityPackument,
+  type VersionedPackument,
+} from "../domain/packument.js";
+import { recordKeys } from "../domain/record-utils.js";
 
 /**
  * A type describing the minimum required properties of a packument

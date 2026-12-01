@@ -1,4 +1,4 @@
-import chalk, { Chalk } from "chalk";
+import { Chalk, type ChalkInstance } from "chalk";
 
 /**
  * The levels at which messages can be logged, from least to most severe.
@@ -10,15 +10,17 @@ const logLevels = ["verbose", "notice", "warn", "error"] as const;
  */
 export type LogLevel = (typeof logLevels)[number];
 
-const levelLabels: Readonly<Record<LogLevel, (colors: Chalk) => string>> = {
+const levelLabels: Readonly<
+  Record<LogLevel, (colors: ChalkInstance) => string>
+> = {
   verbose: (colors) => colors.cyan.bgBlack("verb"),
   notice: (colors) => colors.cyan.bgBlack("notice"),
   warn: (colors) => colors.black.bgYellow("WARN"),
   error: (colors) => colors.red.bgBlack("ERR!"),
 };
 
-const colored = new chalk.Instance({ level: 1 });
-const uncolored = new chalk.Instance({ level: 0 });
+const colored = new Chalk({ level: 1 });
+const uncolored = new Chalk({ level: 0 });
 
 /**
  * Logger for user-facing cli output. Each line of a message is printed as

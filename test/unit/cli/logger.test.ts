@@ -1,8 +1,9 @@
-import { makeStreamLogger } from "../../../src/cli/logger";
+import { makeStreamLogger } from "../../../src/cli/logger.js";
+import { describe, expect, it, vi } from "vitest";
 
 describe("logger", () => {
   function makeDependencies(isTTY = false) {
-    const write = jest.fn();
+    const write = vi.fn();
     const log = makeStreamLogger({ write, isTTY });
     const output = () => write.mock.calls.map(([text]) => text).join("");
     return { log, write, output } as const;

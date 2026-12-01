@@ -1,9 +1,10 @@
 import {
   compareEditorVersion,
   tryParseEditorVersion,
-} from "../../../src/domain/editor-version";
+} from "../../../src/domain/editor-version.js";
 
 import assert from "assert";
+import { describe, expect, it } from "vitest";
 
 describe("editor-version", () => {
   describe("parseEditorVersion", () => {

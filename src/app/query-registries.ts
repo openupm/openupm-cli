@@ -1,5 +1,5 @@
-import { Registry } from "../domain/registry";
-import { RegistryUrl } from "../domain/registry-url";
+import type { Registry } from "../domain/registry.js";
+import type { RegistryUrl } from "../domain/registry-url.js";
 
 /**
  * A value that was resolved from a remote registry.

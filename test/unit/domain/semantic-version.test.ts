@@ -1,5 +1,6 @@
-import { SemanticVersion } from "../../../src/domain/semantic-version";
-import { isZod } from "../../../src/domain/zod-utils";
+import { SemanticVersion } from "../../../src/domain/semantic-version.js";
+import { isZod } from "../../../src/domain/zod-utils.js";
+import { describe, expect, it } from "vitest";
 
 describe("semantic-version", () => {
   describe("validate", () => {

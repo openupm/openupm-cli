@@ -1,8 +1,9 @@
-import { logError } from "../../../src/cli/error-logging";
-import type { LogLevel } from "../../../src/cli/logger";
-import { PackumentNotFoundError } from "../../../src/domain/common-errors";
-import { DomainName } from "../../../src/domain/domain-name";
-import { makeMockLogger } from "../../common/log.mock";
+import { logError } from "../../../src/cli/error-logging.js";
+import type { LogLevel } from "../../../src/cli/logger.js";
+import { PackumentNotFoundError } from "../../../src/domain/common-errors.js";
+import { DomainName } from "../../../src/domain/domain-name.js";
+import { makeMockLogger } from "../../common/log.mock.js";
+import { describe, expect, it } from "vitest";
 
 function makeLogger(level: LogLevel) {
   const log = makeMockLogger();

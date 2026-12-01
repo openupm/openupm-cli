@@ -1,5 +1,6 @@
-import { coerceRegistryUrl, RegistryUrl } from "../../../src/domain/registry-url";
-import { isZod } from "../../../src/domain/zod-utils";
+import { coerceRegistryUrl, RegistryUrl } from "../../../src/domain/registry-url.js";
+import { isZod } from "../../../src/domain/zod-utils.js";
+import { describe, expect, it } from "vitest";
 
 describe("registry-url", () => {
   describe("validation", () => {

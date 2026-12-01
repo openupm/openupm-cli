@@ -2,6 +2,6 @@
     "recommendations": [
         "esbenp.prettier-vscode",
         "dbaeumer.vscode-eslint",
-        "orta.vscode-jest"
+        "vitest.explorer"
     ]
 }

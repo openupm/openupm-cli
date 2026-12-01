@@ -1,8 +1,9 @@
-import { saveNpmAuthTokenUsing } from "../../../src/app/put-npm-auth-token";
-import { saveProjectManifestUsing } from "../../../src/app/write-dependencies";
-import { saveUpmConfigFileUsing } from "../../../src/app/write-upm-config";
-import { RegistryUrl } from "../../../src/domain/registry-url";
-import type { WriteTextFile, WriteTextFileOptions } from "../../../src/io/fs";
+import { saveNpmAuthTokenUsing } from "../../../src/app/put-npm-auth-token.js";
+import { saveProjectManifestUsing } from "../../../src/app/write-dependencies.js";
+import { saveUpmConfigFileUsing } from "../../../src/app/write-upm-config.js";
+import { RegistryUrl } from "../../../src/domain/registry-url.js";
+import type { WriteTextFile, WriteTextFileOptions } from "../../../src/io/fs.js";
+import { describe, expect, it } from "vitest";
 
 type RecordedWrite = Readonly<{
   path: string;

@@ -1,6 +1,7 @@
-import { runOpenupm } from "./run";
-import pkgJson from "../../package.json";
-import { prepareHomeDirectory } from "./setup/directories";
+import { runOpenupm } from "./run.js";
+import { packageJson as pkgJson } from "../../src/package-json.js";
+import { prepareHomeDirectory } from "./setup/directories.js";
+import { describe, expect, it } from "vitest";
 
 describe("version", () => {
   it("should print current version", async () => {

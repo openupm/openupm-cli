@@ -1,26 +1,26 @@
-import { Chalk } from "chalk";
-import { PackumentNotFoundError } from "../domain/common-errors";
+import type { ChalkInstance } from "chalk";
+import { PackumentNotFoundError } from "../domain/common-errors.js";
 import {
-  DependencyGraph,
-  FailedNode,
-  GraphNode,
+  type DependencyGraph,
+  type FailedNode,
+  type GraphNode,
   NodeType,
-  ResolvedNode,
+  type ResolvedNode,
   tryGetGraphNode,
-} from "../domain/dependency-graph";
-import { DomainName } from "../domain/domain-name";
+} from "../domain/dependency-graph.js";
+import type { DomainName } from "../domain/domain-name.js";
 import {
   makePackageSpec,
-  PackageSpec,
-} from "../domain/package-spec";
+  type PackageSpec,
+} from "../domain/package-spec.js";
 import {
-  ResolvePackumentVersionError,
+  type ResolvePackumentVersionError,
   VersionNotFoundError,
-} from "../domain/packument";
-import { RegistryUrl, unityRegistryUrl } from "../domain/registry-url";
-import { SemanticVersion } from "../domain/semantic-version";
-import { DebugLog } from "../domain/logging";
-import { recordEntries } from "../domain/record-utils";
+} from "../domain/packument.js";
+import { type RegistryUrl, unityRegistryUrl } from "../domain/registry-url.js";
+import type { SemanticVersion } from "../domain/semantic-version.js";
+import type { DebugLog } from "../domain/logging.js";
+import { recordEntries } from "../domain/record-utils.js";
 
 /**
  * Logs information about a resolved dependency to a logger.
@@ -52,11 +52,11 @@ export function stringifyDependencyGraph(
   graph: DependencyGraph,
   rootPackage: DomainName,
   rootVersion: SemanticVersion,
-  chalk?: Chalk
+  chalk?: ChalkInstance
 ): readonly string[] {
   const printedRefs = new Set<PackageSpec>();
 
-  function tryColor(chalk: Chalk | undefined, s: string) {
+  function tryColor(chalk: ChalkInstance | undefined, s: string) {
     return chalk !== undefined ? chalk(s) : s;
   }
 

@@ -1,6 +1,7 @@
-import { ResultCodes } from "../../src/cli/result-codes";
-import { runOpenupm } from "./run";
-import { prepareHomeDirectory } from "./setup/directories";
+import { ResultCodes } from "../../src/cli/result-codes.js";
+import { runOpenupm } from "./run.js";
+import { prepareHomeDirectory } from "./setup/directories.js";
+import { describe, expect, it } from "vitest";
 
 describe("view packages", () => {
   it("should fail if package version was specified", async () => {

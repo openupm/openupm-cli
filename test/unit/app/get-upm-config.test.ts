@@ -1,6 +1,7 @@
-import { loadUpmConfigUsing } from "../../../src/app/get-upm-config";
-import { UpmConfigMalformedError } from "../../../src/domain/upm-config";
-import type { ReadTextFile } from "../../../src/io/fs";
+import { loadUpmConfigUsing } from "../../../src/app/get-upm-config.js";
+import type { UpmConfigMalformedError } from "../../../src/domain/upm-config.js";
+import type { ReadTextFile } from "../../../src/io/fs.js";
+import { describe, expect, it } from "vitest";
 
 describe("load upm config", () => {
   const configPath = "/home/user/.upmconfig.toml";

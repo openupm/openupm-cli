@@ -45,6 +45,8 @@ jobs:
         run: npm ci
       - name: Run lint 🧹
         run: npm run lint
+      - name: Typecheck 🔎
+        run: npm run typecheck
 
   e2e-test:
     runs-on: ubuntu-latest

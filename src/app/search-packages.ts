@@ -1,8 +1,11 @@
-import { assertIsError } from "../domain/error-type-guards";
-import { DebugLog } from "../domain/logging";
-import { Registry } from "../domain/registry";
-import { GetAllRegistryPackuments, type SearchRegistry } from "../io/registry";
-import { type SearchedPackument } from "../domain/packument";
+import { assertIsError } from "../domain/error-type-guards.js";
+import type { DebugLog } from "../domain/logging.js";
+import type { Registry } from "../domain/registry.js";
+import type {
+  GetAllRegistryPackuments,
+  SearchRegistry,
+} from "../io/registry.js";
+import type { SearchedPackument } from "../domain/packument.js";
 
 /**
  * A function for searching packages in a registry.

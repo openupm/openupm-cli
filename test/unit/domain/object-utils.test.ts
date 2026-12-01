@@ -1,4 +1,5 @@
-import { omitKey } from "../../../src/domain/object-utils";
+import { omitKey } from "../../../src/domain/object-utils.js";
+import { describe, expect, it } from "vitest";
 
 describe("object utils", () => {
   describe("omit key", () => {
