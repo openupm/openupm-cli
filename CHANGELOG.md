@@ -1,3 +1,13 @@
+# [6.0.0](https://github.com/openupm/openupm-cli/compare/5.0.8...6.0.0) (2026-12-23)
+
+
+* fix(deps)!: update npm registry clients to drop deprecated glob ([#449](https://github.com/openupm/openupm-cli/issues/449)) ([e386cd7](https://github.com/openupm/openupm-cli/commit/e386cd758cd0a50d1dab02b98fe5c33783d310db))
+
+
+### BREAKING CHANGES
+
+* requires Node.js ^22.22.2 || ^24.15.0 || >=26.0.0.
+
 ## [5.0.8](https://github.com/openupm/openupm-cli/compare/5.0.7...5.0.8) (2026-12-01)
 
 
