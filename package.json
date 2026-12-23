@@ -5,7 +5,7 @@
   "type": "module",
   "description": "openupm command line interface",
   "engines": {
-    "node": "^20.17.0 || >=22.9.0"
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   },
   "scripts": {
     "test:e2e": "vitest run test/e2e --no-file-parallelism",
@@ -64,10 +64,10 @@
     "cli-table": "^0.3.11",
     "commander": "^9.5.0",
     "fs-extra": "^10.1.0",
-    "libnpmsearch": "^9.0.1",
+    "libnpmsearch": "^10.0.0",
     "node-fetch": "^2.7.0",
-    "npm-profile": "^12.0.2",
-    "npm-registry-fetch": "^19.1.1",
+    "npm-profile": "^13.0.2",
+    "npm-registry-fetch": "^20.0.2",
     "promptly": "^3.2.0",
     "semver": "^7.5.4",
     "ts-custom-error": "^3.3.1",
@@ -77,7 +77,6 @@
     "zod": "^4.6.6"
   },
   "overrides": {
-    "glob": "^14.0.7",
     "minimatch": "^11.0.10"
   }
 }
